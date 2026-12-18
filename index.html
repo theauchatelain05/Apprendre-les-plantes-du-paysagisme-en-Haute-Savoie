@@ -278,6 +278,69 @@ footer{border-top:1px solid var(--line);padding:20px 0 calc(var(--nav-h) + 30px)
  @keyframes fade{from{opacity:0;translate:0 6px}to{opacity:1;translate:0}}
  html{scroll-behavior:smooth}
 }
+/* schémas de taille */
+.sk{margin:12px 0 4px;padding:12px;background:var(--surface2);border-radius:var(--r2)}
+.sk figcaption{font-size:15px;margin-bottom:6px}
+.sk svg{display:block;width:100%;height:auto;margin:0 auto}
+.sk p{margin:8px 0 0;font-size:15px}
+.sk .pb{fill:var(--surface);stroke:var(--line)}
+.sk .h{font:800 13px Nunito,sans-serif;fill:var(--ink)}
+.sk .s{font:700 10.5px Nunito,sans-serif;fill:var(--mute)}
+.sk .n{font:800 13px Nunito,sans-serif;fill:var(--bad)}
+.sk .g{stroke:#8b6b4a;stroke-width:2.5}.sk .gs{stroke:#8b6b4a;stroke-width:1.2;opacity:.45;stroke-dasharray:3 5}
+.sk .w,.sk .o,.sk .x,.sk .n2,.sk .col,.sk .thin,.sk .dead,.sk .dryl,.sk .blade,.sk .stalk,.sk .nd,.sk .yl{fill:none;stroke-linecap:round}
+.sk .w{stroke:light-dark(#6b4f3a,#c9a27e);stroke-width:3}
+.sk .o{stroke:light-dark(#3f2d20,#8f6b4c);stroke-width:4.5}
+.sk .thin{stroke:light-dark(#6b4f3a,#c9a27e);stroke-width:1.6}
+.sk .dead{stroke:light-dark(#9ca3af,#6b7280);stroke-width:2.5;stroke-dasharray:1 4}
+.sk .x{stroke:var(--mute);stroke-width:2.5;stroke-dasharray:4 4;opacity:.55}
+.sk .n2{stroke:var(--primary);stroke-width:3}
+.sk .col{stroke:light-dark(#c2410c,#fb923c);stroke-width:3.2}
+.sk .c{stroke:light-dark(#dc2626,#f87171);stroke-width:3.5;stroke-linecap:round}
+.sk .cutl{fill:none;stroke:light-dark(#dc2626,#f87171);stroke-width:2.5;stroke-dasharray:6 4}
+.sk .b{fill:var(--primary)}
+.sk .f circle{fill:var(--accent)}.sk .f .fc{fill:#b45309}
+.sk .lf{fill:var(--primary);opacity:.8}
+.sk .dry{fill:none;stroke:#a8865a;stroke-width:1.6;stroke-linecap:round}
+.sk .dryl{stroke:#c9a86a;stroke-width:2}
+.sk .plume{fill:#e2c98f}
+.sk .blade{stroke:light-dark(#3f8f6b,#5fc79a);stroke-width:2}
+.sk .k{fill:light-dark(#3f2d20,#8f6b4c)}
+.sk .dryh circle{fill:#c4b49a;stroke:#9c8a6c}
+.sk .hf circle{fill:light-dark(#93c5fd,#60a5fa);opacity:.9}
+.sk .hg{fill:var(--primary);opacity:.55}
+.sk .bare{stroke:#8b6b4a;stroke-width:3;fill:none}
+.sk .lv{fill:light-dark(#8fa89a,#6f8f7e)}.sk .stalk{stroke:light-dark(#8fa89a,#6f8f7e);stroke-width:1.4}.sk .spike{fill:#8b5cf6}
+.sk .nd{stroke:var(--primary);stroke-width:2}
+.sk .zone{fill:none;stroke:var(--primary);stroke-dasharray:3 3;opacity:.6}
+.sk .wf{fill:#a78bfa}
+.sk .eye{fill:#dc2626;opacity:.7}
+.sk .dim{fill:none;stroke:var(--mute);stroke-width:1.2}
+.sk .stub{fill:#b08a64}
+.sk .trunk{fill:light-dark(#8b6b4a,#7a5c40)}.sk .branch{fill:light-dark(#a7825e,#93714f)}.sk .ride{fill:none;stroke:light-dark(#3f2d20,#f1e2cf);stroke-width:2}
+.sk .bulb{fill:#d6b98c}.sk .fade{fill:#c4a484}.sk .yl{stroke:#d4b106;stroke-width:5}
+.sk .seed{fill:#8a6d4a}.sk .lb{fill:#f9a8d4;stroke:#be185d}
+.sk .hand path{fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round}
+.sk .okm circle{fill:var(--ok)}.sk .okm path{fill:none;stroke:light-dark(#fff,#052e16);stroke-width:2.2}
+.sk .nom circle{fill:light-dark(#dc2626,#f87171)}.sk .nom path{fill:none;stroke:light-dark(#fff,#450a0a);stroke-width:2.2}
+.sk .ar{fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.skl{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin:10px 0 2px}
+.skl i{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.skl .lk{border-color:light-dark(#6b4f3a,#c9a27e)}.skl .lx{border-top-style:dashed;border-color:var(--mute)}.skl .lc{border-color:light-dark(#dc2626,#f87171);width:8px;border-top-width:4px}.skl .ln{border-color:var(--primary)}
+.cal{margin:10px 0 6px;font-size:12px;max-width:520px}
+.calh,.calr{display:grid;grid-template-columns:minmax(0,9em) repeat(12,minmax(0,1fr));gap:2px;align-items:center}
+.calh i{font-style:normal;text-align:center;color:var(--mute);font-weight:800}
+.calr{margin-top:2px}.calr>span{font-weight:700;color:var(--mute);padding-right:6px;line-height:1.2}
+.calr b{height:16px;border-radius:3px;background:var(--surface2)}
+.cT{background:var(--primary)!important}.ct{background:color-mix(in srgb,var(--primary) 35%,transparent)!important}.cx{background:repeating-linear-gradient(135deg,var(--bad) 0 3px,transparent 3px 6px)!important;opacity:.75}
+.calk{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;color:var(--mute)}.calk b{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.sk .beam{fill:light-dark(#d6c3a5,#5c4a36)}
+.sk .rake path{fill:none;stroke:var(--mute);stroke-width:2.4;stroke-linecap:round}
+.cal.nl .calh,.cal.nl .calr{grid-template-columns:repeat(12,minmax(0,1fr))}.cal.nl .calh>span,.cal.nl .calr>span{display:none}
+.caln{margin:6px 0 0;font-size:12.5px;color:var(--mute)}
+.skd{margin-top:10px}.skd summary{cursor:pointer;font-weight:800;color:var(--primary);min-height:44px;display:flex;align-items:center}
+.facts dd .cal{margin-top:8px}
+.skd{border-top:1px solid var(--line);padding-top:4px}
 </style>
 <script>
 try{const t=localStorage.getItem('pl-theme');if(t&&t!=='"auto"')document.documentElement.dataset.theme=JSON.parse(t)}catch{}
@@ -360,7 +423,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
     <a class="mode card0" href="#plantes"><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg></span><span><b>Parcourir les fiches</b><span>Photos, nom latin, famille, exposition, rusticité. Filtres par type, feuillage, usage.</span></span></a>
     <a class="mode card0" href="#reviser"><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-cards"/></svg></span><span><b>Flashcards</b><span>Répétition espacée : les plantes ratées reviennent plus souvent.</span></span></a>
     <a class="mode card0" href="#quiz"><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-quiz"/></svg></span><span><b>Quiz</b><span>Photo vers nom commun ou latin, nom latin écrit comme à l'examen.</span></span></a>
-    <a class="mode card0" href="#taille"><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-cut"/></svg></span><span><b>Apprendre la taille</b><span>27 groupes de taille, ramification, vocabulaire et quiz.</span></span></a>
+    <a class="mode card0" href="#taille"><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-cut"/></svg></span><span><b>Apprendre la taille</b><span>27 groupes de taille avec calendrier et schémas, vocabulaire et quiz.</span></span></a>
     <a class="mode card0" href="#bases"><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span><b>Les bases</b><span>Feuillage, exposition, rusticité en Haute-Savoie, adventices, nom latin.</span></span></a>
     <a class="mode card0" href="#sources"><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></span><span><b>Corrections et sources</b><span>Ce qui a été corrigé, plantes ajoutées, crédits photo.</span></span></a>
    </div>
@@ -448,7 +511,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
   <div class="tp" id="tp-groupes" role="tabpanel" aria-labelledby="tt-groupes">
    <p class="tintro">Chaque plante est rangée dans un groupe selon <b>sa façon de pousser</b> (par le bout, par la base ou par le milieu des rameaux) et <b>le bois sur lequel elle fleurit</b> (pousses de l'année ou bois de l'an passé). Touche une plante pour ouvrir sa fiche. Lettre après le nom : <span class="rm rA">A</span> acrotone, <span class="rm rB">B</span> basitone, <span class="rm rM">M</span> mésotone. La période dépend du stade de la plante : en altitude, tout se décale de 2 à 4 semaines.</p>
    <div class="tjump"><div class="srch"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input class="field" type="search" id="tq" placeholder="Trouver une plante : nom ou latin" aria-label="Trouver une plante dans les groupes"></div><select class="field" id="tgo" aria-label="Aller au groupe"></select></div>
-   <div class="tgs" id="tgs"></div>
+   <div id="sklg"></div><div class="tgs" id="tgs"></div>
   </div>
   <div class="tp" id="tp-notions" role="tabpanel" aria-labelledby="tt-notions"><div class="bases" id="tnot"></div></div>
   <div class="tp" id="tp-tquiz" role="tabpanel" aria-labelledby="tt-tquiz">
@@ -563,6 +626,230 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+/* Schémas de taille : SVG dessinés en code, couleurs liées au thème. */
+const SK=(()=>{
+const W=150,H=150,GAP=34,GY=128;
+const r=n=>Math.round(n*10)/10;
+const ln=(x1,y1,x2,y2,c='w')=>`<line class="${c}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+const pa=(d,c='w')=>`<path class="${c}" d="${d}"/>`;
+const gr=(x1=8,x2=142)=>`<line class="g" x1="${x1}" y1="${GY}" x2="${x2}" y2="${GY}"/><path class="gs" d="M${x1+4} ${GY+4}h${x2-x1-8}"/>`;
+// trait de coupe : barre rouge perpendiculaire au rameau (angle en degrés du rameau)
+const cut=(x,y,a=90,l=13)=>{const t=(a+90)*Math.PI/180,dx=Math.cos(t)*l/2,dy=Math.sin(t)*l/2;return `<line class="c" x1="${r(x-dx)}" y1="${r(y-dy)}" x2="${r(x+dx)}" y2="${r(y+dy)}"/>`};
+const bud=(x,y,s=1)=>`<ellipse class="b" cx="${x}" cy="${y}" rx="${2.6*s}" ry="${3.6*s}"/>`;
+const fl=(x,y,s=1)=>`<g class="f"><circle cx="${x}" cy="${y}" r="${4.2*s}"/><circle class="fc" cx="${x}" cy="${y}" r="${1.6*s}"/></g>`;
+const lf=(x,y,a=0,s=1,c='lf')=>`<ellipse class="${c}" cx="${x}" cy="${y}" rx="${7*s}" ry="${3*s}" transform="rotate(${a} ${x} ${y})"/>`;
+const tx=(x,y,t,c='t',a='middle')=>`<text class="${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const ok=(x,y)=>`<g class="okm"><circle cx="${x}" cy="${y}" r="8"/><path d="M${x-4} ${y}l3 3l5-6"/></g>`;
+const no=(x,y)=>`<g class="nom"><circle cx="${x}" cy="${y}" r="8"/><path d="M${x-3.5} ${y-3.5}l7 7M${x+3.5} ${y-3.5}l-7 7"/></g>`;
+const arrow=x=>`<path class="ar" d="M${x+6} 75h${GAP-14}m-6-6l6 6l-6 6"/>`;
+const NOAR=['À éviter','Trop haut','Trop près','Trop loin','Basitone','Mésotone','Où couper'];
+function build(panels){const n=panels.length,w=n*W+(n-1)*GAP;let s='';panels.forEach(([title,body],i)=>{const x=i*(W+GAP);s+=`<g transform="translate(${x} 0)"><rect class="pb" x="1" y="1" width="${W-2}" height="${H+22}" rx="12"/>${tx(W/2,18,title,'h')}${body}</g>`;if(i<n-1&&!NOAR.includes(panels[i+1][0]))s+=arrow(x+W)});return {w,h:H+24,s}}
+
+/* ---------- formes de base ---------- */
+// touffe de tiges partant de la souche (x0 centre), liste [angle, longueur, classe]
+const stem=(x0,a,l,c='w',bend=0)=>{const t=a*Math.PI/180,x=x0+Math.cos(t)*l,y=GY-Math.sin(t)*l,mx=x0+Math.cos(t)*l*.5+bend,my=GY-Math.sin(t)*l*.55;return {d:`M${x0} ${GY}Q${r(mx)} ${r(my)} ${r(x)} ${r(y)}`,x:r(x),y:r(y),c}};
+
+const S={};
+
+/* 1. Modes de ramification */
+S.ramif={t:'Où partent les pousses vigoureuses ?',cap:"En vert : les pousses les plus vigoureuses. Acrotone : au bout des rameaux, la plante monte et garde sa charpente. Basitone : depuis la souche, elle se renouvelle par le bas. Mésotone : au milieu des rameaux de l'an passé (sur le dessus des arcures), elle monte par empilement.",
+p:()=>{
+ const a=gr()+pa('M75 128V78','o')+pa('M75 96Q60 86 50 72','o')+pa('M75 88Q90 78 100 64','o')+pa('M75 78V46','n2')+pa('M50 72Q44 58 42 44','n2')+pa('M100 64Q106 52 110 40','n2')+tx(75,146,'pousse par le haut','s');
+ let b=gr();[[118,62],[104,80],[76,84],[62,76]].forEach(([g,l])=>{const s=stem(75,g,l,'o',g>90?-8:8);b+=pa(s.d,'o')});[[96,74],[86,70]].forEach(([g,l])=>{const s=stem(75,g,l,'n2',0);b+=pa(s.d,'n2')});b+=tx(75,146,'repart de la souche','s');
+ let c=gr()+pa('M70 128Q62 64 26 92','o')+pa('M80 128Q88 64 124 92','o')+pa('M54 84Q56 66 60 50','n2')+pa('M96 84Q94 66 90 50','n2')+pa('M75 128Q75 108 76 96','w')+tx(75,146,'repart du milieu','s');
+ return build([['Acrotone',a],['Basitone',b],['Mésotone',c]])}};
+
+/* 2. Éclaircie sur souche */
+S.eclair={t:'Éclaircie sur souche',cap:"Couper au ras du sol les tiges les plus vieilles (sombres, épaisses, peu fleuries) : environ 1 sur 5 chaque année. Les tiges gardées ne sont pas raccourcies, elles portent les boutons à fleurs.",
+p:()=>{
+ const st=[[118,86,'w'],[104,98,'o'],[92,100,'w'],[80,100,'w'],[68,92,'o'],[56,80,'w']];
+ const draw=(after)=>{let s=gr();st.forEach(([g,l,c])=>{const q=stem(75,g,l,c,g>90?-6:6);if(after&&c==='o'){const t=g*Math.PI/180;s+=pa(q.d,'x')+cut(r(75+Math.cos(t)*5),r(GY-Math.sin(t)*5),-g,10)}else{s+=pa(q.d,c);if(c==='w')s+=bud(q.x,q.y-2,.8)+bud(r((q.x+75)/2+(g>90?-6:6)),r((q.y+GY)/2-4),.7)}});if(after)s+=pa('M71 128Q70 118 66 110','n2')+pa('M79 128Q81 120 85 112','n2');return s};
+ return build([['Avant',draw(0)+tx(75,146,'2 vieilles tiges','s')],['Après',draw(1)+tx(75,146,'coupées au ras du sol','s')]])}};
+
+/* 3. Taille sur axes renouvelables (floraison sur le bois de l'année) */
+S.axes={t:"Floraison sur les pousses de l'année",cap:"En fin d'hiver : supprimer 1 ou 2 vieilles tiges à la base, puis raccourcir les autres au-dessus d'une paire de bons bourgeons. Les fleurs viendront sur les pousses de l'été.",
+p:()=>{
+ const st=[[115,92],[100,98],[86,100],[72,94],[60,84]],k=.4,pt=(g,l)=>{const t=g*Math.PI/180;return [r(75+Math.cos(t)*l*k),r(GY-Math.sin(t)*l*k)]};
+ let a=gr();st.forEach(([g,l],i)=>{const q=stem(75,g,l,i===2?'o':'w',0);a+=pa(q.d,q.c);a+=`<path class="dry" d="M${q.x} ${q.y}l-3 -8M${q.x} ${q.y}l3 -9M${q.x} ${q.y}l0 -10"/>`});
+ let b=gr();st.forEach(([g,l],i)=>{const q=stem(75,g,l,'w',0),t=g*Math.PI/180;if(i===2){b+=pa(q.d,'x')+cut(r(75+Math.cos(t)*5),r(GY-Math.sin(t)*5),-g,10)}else{const [x,y]=pt(g,l);b+=pa(q.d,'x')+ln(75,GY,x,y)+cut(x,y,-g,10)+bud(r(75+Math.cos(t)*l*k*.8-3),r(GY-Math.sin(t)*l*k*.8),.7)+bud(r(75+Math.cos(t)*l*k*.8+3),r(GY-Math.sin(t)*l*k*.8),.7)}});b+=tx(75,146,'raccourcies à 2-3 yeux','s');
+ let c=gr();st.forEach(([g,l],i)=>{if(i===2)return;const [x,y]=pt(g,l),ex=r(x+(g>90?-12:12)),ey=r(y-44);c+=ln(75,GY,x,y)+pa(`M${x} ${y}Q${x} ${y-22} ${ex} ${ey}`,'n2')+fl(ex,ey-3)+fl(r(ex+(g>90?4:-4)),ey+7,.8)});c+=pa('M75 128Q74 112 72 100','n2');
+ return build([["Fin d'hiver",a+tx(75,146,'tiges fanées','s')],['Taille',b],['Été',c+tx(75,146,'fleurs sur le bois neuf','s')]])}};
+
+/* 4. Diminution / réduction sur relais */
+S.dimin={t:'Réduire sur un relais',cap:"Une branche trop longue se coupe juste au-dessus d'un rameau latéral (le relais), gardé entier : il prend le relais de la croissance. Le volume diminue sans casser la silhouette. Pas de coupe au milieu d'une branche, sans relais.",
+p:()=>{
+ const base=gr()+pa('M75 128V86','o')+pa('M75 86Q60 66 44 50','w')+lf(46,52,40),rel=pa('M95 63Q90 48 84 34','w')+lf(84,36,70),low=pa('M75 86Q83 72 95 63','w');
+ const a=base+low+rel+pa('M95 63Q112 44 124 30','w')+lf(120,32,-40)+tx(104,74,'relais','s','start')+pa('M100 70L90 52','dim');
+ const b=base+low+rel+pa('M95 63Q112 44 124 30','x')+cut(98,60,-45)+tx(75,146,'coupe sur le relais','s');
+ const c=base+low+rel+pa('M95 63L109 47','w')+pa('M109 47Q117 38 124 30','x')+cut(109,47,-45)+no(126,56)+tx(75,146,'chicot sans relais','s');
+ return build([['Avant',a+tx(75,146,'branche trop longue','s')],['Bien',b],['À éviter',c]])}};
+
+/* 5. Taille sur charpente / têtes de chat */
+S.charp={t:'Taille sur charpente (têtes de chat)',cap:"La charpente reste en place. Chaque hiver, toutes les pousses de l'année sont coupées à leur base, toujours au même point : il s'y forme une « tête de chat ». Ne pas couper dans la tête ni laisser de chicot.",
+p:()=>{
+ const fr=pa('M75 128V92','o')+pa('M75 92Q60 82 50 72','o')+pa('M75 92Q90 82 100 72','o')+pa('M75 92V74','o')+'<circle class="k" cx="50" cy="72" r="4.5"/><circle class="k" cx="100" cy="72" r="4.5"/><circle class="k" cx="75" cy="74" r="4.5"/>';
+ const sh=[[50,72,-120],[50,72,-150],[50,72,-95],[75,74,-75],[75,74,-105],[100,72,-85],[100,72,-60],[100,72,-30]],L=26,e=(x,y,g,d)=>{const t=g*Math.PI/180;return [r(x+Math.cos(t)*d),r(y+Math.sin(t)*d)]};
+ let a=gr()+fr;sh.forEach(([x,y,g])=>{const [ex,ey]=e(x,y,g,L);a+=ln(x,y,ex,ey)});
+ let b=gr()+fr;sh.forEach(([x,y,g])=>{const [ex,ey]=e(x,y,g,L),[cx,cy]=e(x,y,g,7);b+=ln(x,y,ex,ey,'x')+cut(cx,cy,g,9)});
+ let c=gr()+fr;sh.forEach(([x,y,g])=>{const [ex,ey]=e(x,y,g,L+2);c+=ln(x,y,ex,ey,'n2')+fl(ex,ey,.8)});
+ return build([['Hiver',a+tx(75,146,"pousses de l'an passé",'s')],['Taille',b+tx(75,146,'coupées à la base','s')],['Été',c+tx(75,146,'nouvelles pousses','s')]])}};
+
+/* 6. Recépage */
+S.recep={t:'Recépage',cap:"Couper toutes les tiges à 5-7 cm du sol, au départ de la végétation. Les jeunes pousses ont l'écorce la plus colorée (cornouillers, saules) ou les plus grandes feuilles (sureau, cotinus).",
+p:()=>{
+ const st=[[120,84],[106,98],[92,100],[78,102],[64,96],[52,84]];
+ let a=gr();st.forEach(([g,l])=>{const q=stem(75,g,l,'w',g>90?-6:6);a+=pa(q.d,'o')});
+ let b=gr()+`<rect class="stub" x="64" y="117" width="22" height="11" rx="3"/>`+`<line class="c" x1="60" y1="117" x2="90" y2="117"/>`;st.forEach(([g,l])=>{const q=stem(75,g,l,'w',g>90?-6:6);b+=pa(q.d,'x')});b+=`<path class="dim" d="M104 128V117M100 128h8M100 117h8"/>`+tx(112,126,'5-7 cm','s','start');
+ let c=gr();st.forEach(([g,l])=>{const q=stem(75,g,l*.9,'col',g>90?-6:6);c+=pa(q.d,'col')});
+ return build([['Avant',a+tx(75,146,'vieilles tiges ternes','s')],['Recépage',b+tx(75,146,'toutes les tiges','s')],['Été',c+tx(75,146,'jeunes tiges colorées','s')]])}};
+
+/* 7. Hortensia à grosses têtes */
+S.hort={t:'Hortensia : couper la fleur fanée',cap:"Laisser les fleurs sèches tout l'hiver (elles protègent les bourgeons). Au printemps, couper chaque fleur fanée juste au-dessus de la première paire de bons bourgeons, bien gonflés. Ne pas rabattre : les fleurs de l'été sont dans ces bourgeons.",
+p:()=>{
+ const low=bud(70,112)+bud(80,112)+bud(70,92,1.3)+bud(80,92,1.3);
+ const head=`<g class="dryh"><circle cx="75" cy="46" r="12"/><circle cx="65" cy="52" r="7"/><circle cx="85" cy="52" r="7"/></g>`;
+ const a=gr()+ln(75,128,75,54,'w')+low+bud(71,72,.7)+bud(79,72,.7)+head+pa('M88 92H100','dim')+tx(102,90,'1re paire','s','start')+tx(102,100,'bien gonflée','s','start');
+ const b=gr()+ln(75,128,75,86,'w')+ln(75,86,75,54,'x')+'<g opacity=".3">'+head+'</g>'+low+cut(75,85,90)+tx(75,146,'juste au-dessus','s');
+ const c=gr()+ln(75,128,75,88,'w')+bud(70,112)+bud(80,112)+pa('M73 92Q62 74 56 60','n2')+pa('M77 92Q88 74 94 60','n2')+`<g class="hf"><circle cx="54" cy="52" r="11"/><circle cx="96" cy="52" r="11"/></g>`;
+ return build([['Hiver',a],['Printemps',b],['Été',c+tx(75,146,'fleurs sur ces bourgeons','s')]])}};
+
+/* 8. Tonte de haie */
+S.tonte={t:'Tonte : haie en léger fruit',cap:"Couper toutes les pousses de l'année sur le pourtour. Garder la base un peu plus large que le haut (en « fruit ») : la lumière atteint le bas, qui reste garni. Plus large en haut, le bas se dégarnit.",
+p:()=>{
+ const hedge=(top,bot)=>`<path class="hg" d="M${75-bot} 128L${75-top} 44Q75 38 ${75+top} 44L${75+bot} 128Z"/>`;
+ let a=gr()+hedge(26,32);[[46,60,-150],[44,80,-170],[42,100,-165],[104,58,-30],[106,82,-10],[108,104,-15],[60,42,-110],[88,42,-70]].forEach(([x,y,g])=>{const t=g*Math.PI/180;a+=ln(x,y,r(x+Math.cos(t)*14),r(y+Math.sin(t)*14),'n2')});
+ const b=gr()+hedge(26,32)+`<path class="cutl" d="M43 128L49 44Q75 38 101 44L107 128"/>`+tx(75,146,'bas plus large','s');
+ const c=gr()+`<path class="hg" d="M59 128L44 50Q75 40 106 50L91 128Z"/>`+`<path class="bare" d="M62 128L58 100M88 128L92 100"/>`+no(120,104)+tx(75,146,'bas dégarni','s');
+ return build([['Avant',a+tx(75,146,"pousses de l'année",'s')],['Bien',b],['À éviter',c]])}};
+
+/* 9. Lavande */
+S.lav={t:'Lavande : rester dans le vert',cap:"Juste après la floraison, couper les tiges fanées et un peu de feuillage, en restant 2-3 cm au-dessus du bois nu. Le vieux bois sans feuilles ne repart pas.",
+p:()=>{
+ const wood=pa('M75 128V118M75 120L62 112M75 120L88 112M75 124L66 118M75 124L84 118','o');
+ const dome=`<path class="lv" d="M42 112Q42 80 75 78Q108 80 108 112Z"/>`;
+ let a=gr()+wood+dome;for(let i=0;i<9;i++){const x=51+i*6;a+=ln(x,82,r(x+(i-4)*1.8),50,'stalk')+`<rect class="spike" x="${r(x+(i-4)*1.8-1.7)}" y="42" width="3.4" height="11" rx="1.7"/>`}
+ const b=gr()+wood+dome+`<path class="cutl" d="M38 96Q75 84 112 96"/>`+tx(75,146,'coupe dans le feuillage','s');
+ const c=gr()+wood+`<path class="lv" d="M42 112Q42 80 75 78Q108 80 108 112Z" opacity=".35"/>`+`<path class="cutl" d="M50 117H100"/>`+no(120,112)+tx(75,146,'pas dans le bois nu','s');
+ return build([['Après floraison',a+tx(75,146,'tiges fanées','s')],['Bien',b],['À éviter',c]])}};
+
+/* 10. Conifères */
+S.coni={t:'Conifères : couper dans le vert',cap:"Couper seulement dans la partie qui porte des aiguilles ou des écailles vertes. Dans le bois brun sans aiguilles, la plupart ne repartent pas (l'if est l'exception).",
+p:()=>{
+ const br=(x0)=>{let s=ln(x0,100,x0+100,60,'o');for(let i=0;i<8;i++){const x=x0+50+i*7,y=100-(x-x0)*.4;s+=ln(r(x),r(y),r(x+6),r(y-12),'nd')+ln(r(x),r(y),r(x+9),r(y+6),'nd')}return s};
+ const a=br(12)+tx(28,118,'bois brun','s','start')+tx(108,118,'partie verte','s','start')+'<rect class="zone" x="58" y="50" width="62" height="56" rx="8"/>';
+ const b=br(12)+cut(90,66,-22)+ok(90,46)+cut(40,89,-22)+no(40,70);
+ return build([['Branche',a],['Où couper',b+tx(75,146,'vert : oui · brun : non','s')]])}};
+
+/* 11. Glycine */
+S.glycine={t:'Glycine : 2 tailles',cap:"Juillet-août : raccourcir les longues pousses de l'année à 5-6 feuilles. Janvier-février : raccourcir ces mêmes pousses à 2-3 bourgeons. Les grappes naissent sur ces courts rameaux.",
+p:()=>{
+ const arm=`<rect class="beam" x="6" y="34" width="138" height="8" rx="2"/>`+ln(10,46,140,46,'o');
+ let a=arm+pa('M30 46Q40 90 128 112','n2');const P=t=>[30+98*t+ -10*t*(1-t)*4, 46+66*t+ 30*t*(1-t)];for(let i=1;i<=8;i++){const [x,y]=P(i/9);a+=lf(r(x),r(y+5),i%2?60:20,1);}
+ {const [x,y]=P(6.5/9);a+=cut(r(x),r(y),28,14)}a+=pa('M'+P(6.5/9).map(r).join(' ')+'Q120 108 128 112','x')+tx(75,146,'garder 5-6 feuilles','s');
+ const b=arm+pa('M30 46Q32 62 40 74','w')+pa('M40 74Q60 96 90 108','x')+bud(31,56,.9)+bud(34,64,.9)+bud(37,70,.9)+cut(40,74,50,14)+tx(75,146,'garder 2-3 bourgeons','s');
+ let c=arm+pa('M30 46Q32 62 38 70','w');for(let i=0;i<7;i++)c+=`<circle class="wf" cx="${r(40+(i%2?4:-4)*(1-i/9))}" cy="${74+i*7}" r="${r(5.2-i*.5)}"/>`;c+=tx(75,146,'grappes au printemps','s');
+ return build([['Juillet-août',a],['Janvier-février',b],['Printemps',c]])}};
+
+/* 12. Rosier buisson */
+S.rosier={t:'Rosier buisson (hybride de thé)',cap:"En fin d'hiver : supprimer le bois mort et les tiges qui se croisent. Tiges fortes à 4-6 yeux (10-15 cm du sol), tiges faibles à 2-4 yeux. Couper 5 mm au-dessus d'un œil tourné vers l'extérieur.",
+p:()=>{
+ const st=[[124,96,'w',.42],[104,104,'w',.42],[88,74,'thin',.28],[64,102,'w',.42],[46,84,'dead',0]];
+ let a=gr();st.forEach(([g,l,c])=>{const q=stem(75,g,l,c,0);a+=pa(q.d,c)});
+ let b=gr();st.forEach(([g,l,c,k])=>{const q=stem(75,g,l,'w',0),t=g*Math.PI/180;b+=pa(q.d,'x');if(c==='dead'){b+=cut(r(75+Math.cos(t)*5),r(GY-Math.sin(t)*5),-g,10);return}const x=r(75+Math.cos(t)*l*k),y=r(GY-Math.sin(t)*l*k);b+=ln(75,GY,x,y,c==='thin'?'thin':'w')+cut(x,y,-g,10);const n=c==='thin'?2:4;for(let i=1;i<=n;i++){const kk=i/(n+.7)*k;b+=bud(r(75+Math.cos(t)*l*kk+(g>90?-2.6:2.6)),r(GY-Math.sin(t)*l*kk),.55)}});
+ b+=`<path class="dim" d="M20 128V88M16 128h8M16 88h8"/>`+tx(14,82,'10-15 cm','s','start');
+ return build([['Avant',a+tx(75,146,'bois mort, tige faible','s')],['Après',b+tx(75,146,'4-6 yeux · faibles 2-4','s')]])}};
+
+/* 13. Graminées caduques */
+S.gramc={t:'Graminées caduques : rabattre',cap:"Garder les tiges sèches tout l'hiver (décor et protection de la souche). En fin d'hiver, avant les nouvelles pousses, tout couper au ras, à quelques centimètres du sol.",
+p:()=>{
+ let a=gr();for(let i=0;i<13;i++){const g=60+i*5,q=stem(75,g,100-Math.abs(i-6)*5,'dry',g>90?-4:4);a+=pa(q.d,'dryl')+(i%3===0?`<ellipse class="plume" cx="${q.x}" cy="${q.y-4}" rx="3" ry="8" transform="rotate(${90-g} ${q.x} ${q.y})"/>`:'')}
+ let b=gr()+`<path class="cutl" d="M50 120H100"/>`;for(let i=0;i<13;i++){const g=60+i*5,q=stem(75,g,100-Math.abs(i-6)*5,'dry',g>90?-4:4);b+=pa(q.d,'x')}for(let i=0;i<7;i++)b+=ln(66+i*3,128,64+i*3.4,120,'dryl');b+=pa('M70 128Q69 120 66 112','n2')+pa('M80 128Q81 120 84 113','n2')+tx(75,146,'au ras du sol','s');
+ return build([['Hiver',a+tx(75,146,'tiges sèches gardées','s')],["Fin d'hiver",b]])}};
+
+/* 14. Graminées persistantes */
+S.gramp={t:'Graminées persistantes : peigner',cap:"Pas de coupe rase. Au printemps, passer les doigts (gants) ou un petit râteau dans la touffe pour retirer les feuilles sèches. Couper seulement les vieux épis et les pointes brunes.",
+p:()=>{
+ const tuft=(dry)=>{let s='';for(let i=0;i<15;i++){const g=40+i*7.1,q=stem(75,g,58+(i%3)*6,'',g>90?-10:10);s+=pa(q.d,dry&&i%3===1?'dryl':'blade')}return s};
+ const a=gr()+tuft(1)+tx(75,146,'feuilles sèches dedans','s');
+ const b=gr()+tuft(0)+`<g class="rake"><path d="M132 22L104 56"/><path d="M96 48L112 62"/><path d="M98 50l-5 6M102 53l-5 6M106 56l-5 6M110 59l-5 6"/></g>`+tx(75,146,'peigner, ne pas raser','s');
+ return build([['Avant',a],['Après',b]])}};
+
+/* 15. Vivaces caduques */
+S.vivc={t:'Vivaces caduques : nettoyer',cap:"Couper les tiges sèches près du sol, sans abîmer les jeunes pousses de la base. Floraison précoce (géraniums, népéta, sauges) : rabattre après la 1re floraison pour une 2e floraison.",
+p:()=>{
+ let a=gr();[[66,92],[78,100],[90,98],[102,94],[114,86]].forEach(([g,l])=>{const q=stem(75,g,l,'dryl',g>90?-3:3);a+=pa(q.d,'dryl')+`<circle class="seed" cx="${q.x}" cy="${q.y}" r="3.5"/>`});a+=lf(68,124,-20,.8)+lf(82,124,20,.8);
+ let b=gr();[[66,92],[78,100],[90,98],[102,94],[114,86]].forEach(([g,l])=>{const q=stem(75,g,l,'',g>90?-3:3);b+=pa(q.d,'x')});b+=`<path class="cutl" d="M52 120H98"/>`+lf(66,123,-25,.9)+lf(84,123,25,.9)+lf(75,118,90,.8);
+ return build([['Hiver',a+tx(75,146,'tiges sèches','s')],['Nettoyage',b+tx(75,146,'garder les jeunes pousses','s')]])}};
+
+/* 16. Bonne coupe sur un rameau */
+S.bourg={t:'Couper au-dessus d’un bourgeon',cap:"Environ 5 mm au-dessus d'un bourgeon tourné vers l'extérieur, légèrement en biais, la pente du côté opposé au bourgeon. Trop haut : un chicot qui sèche. Trop près : le bourgeon dessèche.",
+p:()=>{
+ const tw=x=>ln(x,128,x,30,'w')+`<ellipse class="b" cx="${x+5}" cy="78" rx="3.2" ry="5" transform="rotate(30 ${x+5} 78)"/>`;
+ const a=tw(75)+`<line class="c" x1="66" y1="66" x2="84" y2="74"/>`+ok(108,62)+`<path class="dim" d="M95 72V80M92 72h6M92 80h6"/>`+tx(100,92,'5 mm','s','start');
+ const b=tw(75)+`<line class="c" x1="66" y1="40" x2="84" y2="48"/>`+`<rect class="stub" x="73" y="46" width="4" height="26"/>`+no(108,50)+tx(75,146,'chicot','s');
+ const c=tw(75)+`<line class="c" x1="66" y1="80" x2="84" y2="84"/>`+no(108,82)+tx(75,146,'bourgeon abîmé','s');
+ return build([['Bien',a+tx(75,146,'en biais, 5 mm','s')],['Trop haut',b],['Trop près',c]])}};
+
+/* 17. Coupe au col */
+S.col={t:'Supprimer une branche : au ras du col',cap:"Le col est le renflement à la base de la branche ; la ride de l'écorce est le pli dans la fourche, au-dessus. Couper juste à l'extérieur des deux, sans les entamer et sans laisser de chicot : la plaie se referme par un bourrelet.",
+p:()=>{
+ const tr=`<path class="trunk" d="M34 128V24h24v104Z"/>`,br=`<path class="branch" d="M58 66Q66 62 72 60L136 34l5 12L78 78Q70 86 58 92Z"/>`,ride=`<path class="ride" d="M57 60Q64 52 70 52"/>`;
+ const a=tr+br+ride+`<line class="c" x1="70" y1="56" x2="76" y2="86"/>`+ok(104,96)+tx(70,46,'ride','s','start')+tx(80,98,'col','s','start');
+ const b=tr+br+ride+`<line class="c" x1="104" y1="40" x2="110" y2="64"/>`+no(124,82)+tx(75,146,'chicot','s');
+ const c=tr+br+ride+`<line class="c" x1="59" y1="56" x2="59" y2="96"/>`+no(104,100)+tx(75,146,'col entamé','s');
+ return build([['Bien',a+tx(75,146,'juste devant le col','s')],['Trop loin',b],['Trop près',c]])}};
+
+/* 18. Grosse branche en 3 temps */
+S.trois={t:'Grosse branche : couper en 3 temps',cap:"1. Entaille par-dessous, à 20-30 cm du tronc. 2. Coupe par-dessus, un peu plus loin : la branche tombe sans arracher l'écorce. 3. Coupe finale du moignon au ras du col.",
+p:()=>{
+ const tr=`<path class="trunk" d="M14 128V20h20v108Z"/>`,br=(e)=>`<path class="branch" d="M34 70L${e} 70v14H34Z"/>`;
+ const a=tr+br(146)+`<line class="c" x1="84" y1="84" x2="84" y2="77"/>`+tx(84,100,'1','n')+`<line class="c" x1="100" y1="64" x2="100" y2="90"/>`+tx(100,58,'2','n');
+ const b=tr+br(100)+`<path class="x" d="M104 72l30 46"/>`+`<line class="c" x1="38" y1="64" x2="42" y2="90"/>`+tx(48,58,'3','n')+tx(75,146,'moignon puis col','s');
+ return build([['1 et 2',a+tx(75,146,'dessous, puis dessus','s')],['3',b]])}};
+
+/* 19. Fruitiers à pépins */
+S.pepins={t:'Fruitier à pépins : centre ouvert',cap:"En hiver : enlever les branches qui se croisent, partent vers le centre ou retombent. Raccourcir d'1/4 à 1/3 la pousse de l'année des charpentières. Garder les rameaux courts à boutons à fleurs (lambourdes).",
+p:()=>{
+ const fr=pa('M75 128V82','o')+pa('M75 82Q56 66 40 42','o')+pa('M75 82Q94 66 110 42','o')+pa('M75 84Q72 70 78 56','o');
+ const tips=[[40,42,28,22],[110,42,122,22]];
+ let a=gr()+fr;tips.forEach(([x,y,ex,ey])=>a+=ln(x,y,ex,ey,'n2'));a+=ln(60,62,92,44,'w')+ln(98,60,104,86,'w');a+=`<circle class="lb" cx="50" cy="58" r="3"/><circle class="lb" cx="102" cy="56" r="3"/>`;
+ let b=gr()+pa('M75 128V82','o')+pa('M75 82Q56 66 40 42','o')+pa('M75 82Q94 66 110 42','o')+pa('M75 84Q72 70 78 56','x')+cut(75,80,90,10);tips.forEach(([x,y,ex,ey])=>{const mx=r(x+(ex-x)*.68),my=r(y+(ey-y)*.68);b+=ln(x,y,mx,my,'n2')+ln(mx,my,ex,ey,'x')+cut(mx,my,x<75?120:60,10)});b+=ln(60,62,92,44,'x')+cut(62,61,30,10)+ln(98,60,104,86,'x')+cut(99,63,-80,10);b+=`<circle class="lb" cx="50" cy="58" r="3"/><circle class="lb" cx="102" cy="56" r="3"/>`;
+ return build([['Avant',a+tx(75,146,'centre encombré','s')],['Après',b+tx(75,146,'centre ouvert','s')]])}};
+
+/* 20. Bulbes */
+S.bulbe={t:'Bulbes : la hampe oui, les feuilles non',cap:"Juste après la floraison, couper la hampe fanée (pas de graines, le bulbe garde ses réserves). Laisser les feuilles jusqu'à ce qu'elles soient jaunes et sèches, environ 6 semaines.",
+p:()=>{
+ const bl=`<ellipse class="bulb" cx="75" cy="136" rx="9" ry="7"/>`;
+ const a=gr()+bl+ln(75,128,75,54,'w')+`<path class="fade" d="M68 54q7-16 14 0q-7 6-14 0z"/>`+lf(62,104,-70,2.3)+lf(88,104,70,2.3)+cut(75,62,90)+tx(75,146,'','s');
+ const b=gr()+bl+`<path class="yl" d="M75 128Q58 110 54 90M75 128Q92 110 98 92"/>`+cut(66,126,30,10)+cut(84,126,150,10);
+ return build([['Après floraison',a],['6 semaines plus tard',b]])}};
+
+/* 21. Défloraison */
+S.defl={t:'Défloraison',cap:"Couper chaque fleur fanée avec sa tige, juste au-dessus d'une feuille ou d'un bourgeon : la plante refait des fleurs au lieu de faire des graines.",
+p:()=>{
+ const a=gr()+ln(75,128,75,50,'w')+lf(66,104,-20)+lf(84,88,20)+lf(66,74,-20)+`<path class="fade" d="M69 50q6-14 12 0q-6 5-12 0z"/>`+ln(75,76,92,60,'w')+fl(94,57)+cut(75,70,90)+tx(75,146,'au-dessus d’une feuille','s');
+ return build([['Fleur fanée',a]])}};
+
+const MAP={arb:['dimin','col'],archi:['charp'],prunus:['col'],pepins:['pepins'],pf:['eclair'],basp:['eclair'],base:['axes'],meso:['eclair','dimin'],acr:['dimin'],acre:['charp'],recep:['recep'],hort:['hort'],pers:['dimin'],haie:['tonte'],champ:['eclair','recep'],lav:['lav'],coni:['coni'],grimp:['glycine'],ros:['rosier'],gramc:['gramc'],gramp:['gramp'],vivc:['vivc'],annu:['defl'],bulbe:['bulbe']};
+const NOT={'Les 2 questions avant de tailler':['ramif'],'Tailler selon le mode de ramification':['ramif'],'Les 2 gestes de base':['eclair','dimin'],'Faire une bonne coupe':['bourg','col','trois']};
+/* calendriers : T = période conseillée, t = possible / secondaire, x = à éviter */
+const CAL={arb:[['','TTTx.ttt.xTT']],archi:[['','TTt.......tT']],prunus:[['','xx...TTTtxxx']],pepins:[["Taille d'hiver",'TTt.......TT'],['Formes palissées','......TT....']],
+ pf:[['Cassissier','TT.........T'],['Groseillier','.TT.........'],['Framboisier remontant','.T..........'],['Non remontant','......TT....']],
+ basp:[['','tt.TTT......']],base:[['','.TT......xx.']],meso:[['','TT..tt.....T']],acr:[['','xx.ttt.....x']],acre:[['','.TT.........']],recep:[['','.tTTt.xxx...']],hort:[['','..TT........']],
+ pers:[['','...tTT......']],haie:[['','....TTTTT...']],champ:[['','TTt.......TT']],lav:[['','..tt...TTxx.']],coni:[['','...TTTTT....']],
+ grimp:[['Fleurs au printemps','....TT......'],["Fleurs en été",'.TT.........'],['Glycine','TT....TT....']],ros:[['Buissons','.tT.........'],['Grimpants','TT.........T'],['Fleurs fanées','.....tttt...']],
+ gramc:[['','.tTT......xx']],gramp:[['','..TTT.......']],vivc:[['','..T..tt...T.']],part:[['','...TT.......']],annu:[['','....TTTTTT..']],
+ bulbe:[['Hampe puis feuilles','..TTTT......'],['Dahlia','......ttt.T.']],aqua:[['','..TT.ttt.TT.']],vivp:[['','...ttttt....']]};
+const MO=['J','F','M','A','M','J','J','A','S','O','N','D'],MOL=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function calSay(code){const g=k=>MOL.filter((m,i)=>code[i]===k).join(', ');const a=g('T'),b=g('t'),c=g('x');return [a&&'conseillé : '+a,b&&'possible : '+b,c&&'à éviter : '+c].filter(Boolean).join(' ; ')}
+function cal(id,note=1){const rows=CAL[id];if(!rows)return '';const nl=rows.every(x=>!x[0]);return `<div class="cal${nl?' nl':''}"><div class="calh" aria-hidden="true"><span></span>${MO.map(m=>`<i>${m}</i>`).join('')}</div>${rows.map(([lab,code])=>`<div class="calr" role="img" aria-label="${esc((lab?lab+' : ':'')+calSay(code))}"><span>${esc(lab)}</span>${[...code].map(k=>`<b class="${k==='T'?'cT':k==='t'?'ct':k==='x'?'cx':''}"></b>`).join('')}</div>`).join('')}<div class="calk" aria-hidden="true"><span><b class="cT"></b>conseillé</span><span><b class="ct"></b>possible</span><span><b class="cx"></b>à éviter</span></div>${note?'<p class="caln">Repère pour la plaine. En altitude, décaler de 2 à 4 semaines : le stade de la plante compte plus que la date.</p>':''}</div>`}
+function fig(id){const d=S[id];if(!d)return '';const g=d.p();return `<figure class="sk"><figcaption><b>${esc(d.t)}</b></figcaption><svg viewBox="0 0 ${g.w} ${g.h}" style="max-width:${Math.round(g.w*1.15)}px" role="img" aria-label="${esc(d.t+'. '+d.cap)}">${g.s}</svg><p>${esc(d.cap)}</p></figure>`}
+return {S,MAP,NOT,CAL,cal,fig,group:id=>(MAP[id]||[]).map(fig).join(''),legend:()=>`<div class="skl" aria-hidden="true"><span><i class="lk"></i>bois gardé</span><span><i class="lx"></i>partie coupée</span><span><i class="lc"></i>coupe</span><span><i class="ln"></i>repousse</span></div>`};
+})();
+
+</script>
+<script>
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -660,7 +947,7 @@ function ficheHTML(p){
  <div class="fb"><h2 id="fh">${esc(p.nom)}</h2><div class="lat">${esc(p.latin)}</div>
  <div class="pills"><span class="pill">${esc(p.type)}${p.sous?' · '+esc(p.sous):''}</span><span class="pill">${esc(p.feuil)}</span><span class="pill">${esc(p.taille)}</span>${p.famille?`<span class="pill">${esc(p.famille)}</span>`:''}</div>
  ${p.retenir?`<div class="keep"><b>À retenir</b><br>${esc(p.retenir)}</div>`:''}
- <dl class="facts">${f('Floraison',p.flor)}${f('Fleurs',p.fleur)}${f('Exposition',p.expo.join(', '))}${f('Taille adulte',p.dim)}${f('Rusticité',p.rust)}${f('Sol',p.sol)}${f(p.type==='À éliminer'?"Comment l'éliminer":p.type==='Adventice'?'Comment la gérer':'Quand tailler',p.tailler)}${p.ram?`<dt>Ramification</dt><dd>${esc(p.ram)}</dd>`:''}${p.gt&&GT[p.gt]?`<dt>Groupe de taille</dt><dd><a href="#taille" data-gt="${p.gt}">${esc(GT[p.gt].nom)}</a>${p.clem?` · clématite du groupe ${p.clem}`:''}</dd>`:''}${f('Récolte',p.recolte)}${f('Usages',p.tags.join(', '))}</dl>
+ <dl class="facts">${f('Floraison',p.flor)}${f('Fleurs',p.fleur)}${f('Exposition',p.expo.join(', '))}${f('Taille adulte',p.dim)}${f('Rusticité',p.rust)}${f('Sol',p.sol)}${f(p.type==='À éliminer'?"Comment l'éliminer":p.type==='Adventice'?'Comment la gérer':'Quand tailler',p.tailler)}${p.ram?`<dt>Ramification</dt><dd>${esc(p.ram)}</dd>`:''}${p.gt&&GT[p.gt]?`<dt>Groupe de taille</dt><dd><a href="#taille" data-gt="${p.gt}">${esc(GT[p.gt].nom)}</a>${p.clem?` · clématite du groupe ${p.clem}`:''}${SK.cal(p.gt)}</dd>`:''}${f('Récolte',p.recolte)}${f('Usages',p.tags.join(', '))}</dl>${p.gt&&SK.MAP[p.gt]?`<details class="skd"><summary>Voir le schéma de taille</summary>${SK.legend()}${SK.group(p.gt)}</details>`:''}
  ${p.ajout?`<div class="alert a-add"><b>Ajoutée</b> : pas dans la liste de départ.</div>`:''}
  ${p.indigene!=null?`<div class="alert a-ind"><b>Indigène</b> en Haute-Savoie${p.indigene?' : '+esc(p.indigene):''}.</div>`:''}
  ${p.toxique?`<div class="alert a-tox"><b>Toxique</b> : ${esc(p.toxique)}.</div>`:''}
@@ -777,10 +1064,11 @@ function drawTaille(){
  const by={};for(const p of P)if(p.gt)(by[p.gt]=by[p.gt]||[]).push(p);
  $('#tgo').innerHTML='<option value="">Aller au groupe…</option>'+T.groupes.map(g=>`<option value="${g.id}">${esc(g.nom)} (${(by[g.id]||[]).length})</option>`).join('');
  $('#tgs').innerHTML=T.groupes.map(g=>{const L=(by[g.id]||[]).sort((a,b)=>a.nom.localeCompare(b.nom,'fr'));return `<article class="tg card0" id="g-${g.id}"><h2>${esc(g.nom)}<small>${L.length} plante${L.length>1?'s':''}</small></h2>
-  <dl><dt>Quand</dt><dd>${esc(g.quand)}</dd><dt>Comment</dt><dd>${esc(g.comment)}</dd><dt>À éviter</dt><dd class="no">${esc(g.eviter)}</dd></dl>
+  ${SK.cal(g.id,0)}<dl><dt>Quand</dt><dd>${esc(g.quand)}</dd><dt>Comment</dt><dd>${esc(g.comment)}</dd><dt>À éviter</dt><dd class="no">${esc(g.eviter)}</dd></dl>${SK.group(g.id)}
   ${g.id==='grimp'?`<table class="clem stack"><thead><tr><th>Clématites</th><th>Floraison</th><th>Taille</th></tr></thead><tbody>${T.clem.map(c=>`<tr><td><b>${esc(c.g)}</b></td><td>${esc(c.quoi)}</td><td>${esc(c.taille)}</td></tr>`).join('')}</tbody></table>`:''}
   <div class="chips">${L.map(p=>`<button class="chip" data-f="${p.id}" data-n="${esc(fold(p.nom+' '+p.latin))}" title="${esc(p.latin)}${p.ram?' · '+esc(p.ram):''}">${esc(p.nom)}${p.ram?` <span class="rm r${p.ram[0]}" aria-label="${esc(p.ram)}">${p.ram[0]}</span>`:''}</button>`).join('')}</div>${srcLinks(g.src)}</article>`}).join('');
- $('#tnot').innerHTML=T.notions.map(n=>`<section class="card0"><h2>${esc(n.titre)}</h2><dl>${n.items.map(i=>`<dt>${esc(i.t)}</dt><dd>${esc(i.d)}</dd>`).join('')}</dl>${srcLinks(n.src)}</section>`).join('');
+ $('#sklg').innerHTML=SK.legend();
+ $('#tnot').innerHTML=T.notions.map(n=>`<section class="card0"><h2>${esc(n.titre)}</h2>${(SK.NOT[n.titre]||[]).map(SK.fig).join('')}<dl>${n.items.map(i=>`<dt>${esc(i.t)}</dt><dd>${esc(i.d)}</dd>`).join('')}</dl>${srcLinks(n.src)}</section>`).join('');
  const R=T.res;
  $('#tp-res').innerHTML=`<div class="bases">
   <section class="card0"><h2>Documents de référence (gratuits)</h2><ul>${R.docs.map(([k,d])=>`<li><a href="${esc(T.src[k].u)}" target="_blank" rel="noopener"><b>${esc(T.src[k].t)}</b></a><span>${esc(d)}</span></li>`).join('')}</ul></section>
