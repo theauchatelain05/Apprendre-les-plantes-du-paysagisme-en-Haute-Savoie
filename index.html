@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apprendre les plantes · reconnaissance des végétaux en paysage</title>
+<meta name="description" content="Réviser la reconnaissance de 360 plantes d'aménagement paysager (Haute-Savoie) : fiches illustrées, flashcards, quiz et groupes de taille. Gratuit, sans compte.">
+<meta name="theme-color" content="#0f3d27">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:title" content="Apprendre les plantes">
+<meta property="og:description" content="360 plantes d'aménagement paysager en fiches, flashcards et quiz.">
+<meta property="og:type" content="website">
+<style>
+@font-face{font-family:Nunito;src:url(fonts/nunito.woff2) format('woff2');font-weight:400 800;font-display:swap}
+@font-face{font-family:Fraunces;src:url(fonts/fraunces.woff2) format('woff2');font-weight:600 700;font-display:swap}
+:root{
+ color-scheme:light dark;
+ --bg:light-dark(#f4f7f2,#0b1410);--surface:light-dark(#ffffff,#13201a);--surface2:light-dark(#e9f1ea,#1a2b23);
+ --ink:light-dark(#10231a,#e7f0ea);--mute:light-dark(#4b5e53,#a3b8ab);--line:light-dark(#d3dfd5,#2b3f35);
+ --primary:light-dark(#166534,#4ade80);--on-primary:light-dark(#ffffff,#052e16);--primary-soft:light-dark(#dcfce7,#163a26);
+ --brand:#0f3d27;--brand2:#0a2c1c;--on-brand:#f0fdf4;--on-brand-mute:#b9d7c4;
+ --accent:#f5b62a;--on-accent:#1c1206;--focus:light-dark(#b45309,#fbbf24);
+ --ok:light-dark(#15803d,#4ade80);--ok-bg:light-dark(#dcfce7,#163a26);--bad:light-dark(#b91c1c,#fca5a5);--bad-bg:light-dark(#fee2e2,#3f1717);
+ --warn-bg:light-dark(#fef3c7,#3a2f10);--warn-ink:light-dark(#78350f,#fcd34d);--info-bg:light-dark(#e0ecff,#172a45);--info-ink:light-dark(#1e40af,#93c5fd);
+ --r1:10px;--r2:14px;--r3:20px;
+ --sh1:0 1px 2px rgb(16 35 26/.06),0 1px 3px rgb(16 35 26/.08);--sh2:0 4px 16px rgb(16 35 26/.10);
+ --nav-h:64px;--ease:cubic-bezier(.2,.7,.2,1);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:72px;scroll-padding-bottom:calc(var(--nav-h) + 16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.12;margin:0;font-weight:650;letter-spacing:-.01em}
+p{margin:0 0 12px}
+button,input,select{font:inherit;color:inherit}
+button,select,a,label,summary{touch-action:manipulation}
+button,[role=button],summary,select{cursor:pointer}
+a{color:var(--primary);text-underline-offset:3px}
+img{max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:8px;top:-60px;z-index:100;background:var(--accent);color:var(--on-accent);padding:10px 14px;border-radius:var(--r1);font-weight:700}
+.skip:focus{top:8px}
+.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic.s{width:18px;height:18px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+/* header */
+.hd{position:sticky;top:0;z-index:30;background:var(--brand);color:var(--on-brand);padding-top:env(safe-area-inset-top)}
+.hd .wrap{display:flex;align-items:center;gap:8px;min-height:60px}
+.logo{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-family:Fraunces,serif;font-weight:700;font-size:19px;margin-right:auto;min-height:44px}
+.logo span{white-space:nowrap}
+.logo svg{width:32px;height:32px;flex:none}
+.tnav{display:none;gap:2px}
+.tnav a{color:var(--on-brand-mute);text-decoration:none;font-weight:700;padding:10px 12px;border-radius:999px;min-height:44px;display:flex;align-items:center;font-size:15px}
+.tnav a:hover{color:#fff;background:rgb(255 255 255/.08)}
+.tnav a[aria-current=page]{color:var(--on-accent);background:var(--accent)}
+.ibtn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:999px;border:0;background:transparent;color:inherit}
+.hd .ibtn:hover{background:rgb(255 255 255/.1)}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 12px rgb(0 0 0/.06)}
+.bnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:var(--nav-h);color:var(--mute);text-decoration:none;font-size:12px;font-weight:700;position:relative}
+.bnav a[aria-current=page]{color:var(--primary)}
+.bnav a[aria-current=page]::before{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--primary)}
+.bnav a[aria-current=page] .ic{stroke-width:2.4}
+main{padding:20px 0 calc(var(--nav-h) + 40px + env(safe-area-inset-bottom))}
+@media(min-width:960px){.tnav{display:flex}.bnav{display:none}.hd .menu{display:none}main{padding-bottom:56px}}
+#main:focus{outline:none}
+.view{display:none}.view.on{display:block}
+.vh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 16px;margin-bottom:16px}
+.vh h1{font-size:clamp(26px,4.4vw,36px)}
+.vh p{color:var(--mute);margin:4px 0 0;max-width:68ch}
+/* buttons, chips, fields */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:var(--r1);padding:10px 16px;min-height:46px;font-weight:700;text-decoration:none;color:var(--ink)}
+.btn:hover{background:var(--surface2)}
+.btn.p{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.btn.p:hover{filter:brightness(1.08)}
+.btn.y{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.lg{min-height:52px;padding:12px 20px;font-size:17px}
+.btn:active{filter:brightness(.92)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:15px;min-height:40px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.chip:hover{border-color:var(--primary)}
+.chip[aria-pressed=true],.chip[aria-selected=true]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.field{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:var(--r1);background:var(--surface);font-size:16px;min-height:48px}
+.field:focus{border-color:var(--primary)}
+.lbl{display:block;font-size:14px;font-weight:700;color:var(--mute);margin:12px 0 6px}
+.srch{position:relative;flex:1 1 280px}
+.srch .ic{position:absolute;left:14px;top:50%;translate:0 -50%;color:var(--mute);pointer-events:none}
+.srch .field{padding-left:44px}
+.card0{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);box-shadow:var(--sh1)}
+.muted{color:var(--mute)}
+.small{font-size:14px}
+/* home */
+.hero{background:var(--brand);color:var(--on-brand);border-radius:var(--r3);padding:24px 20px;display:grid;gap:20px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(30px,6vw,48px)}
+.hero p{color:var(--on-brand-mute);font-size:17px;max-width:52ch;margin:10px 0 0}
+.hero .srch .field{background:#fff;color:#10231a;border:0}
+.hero .srch .ic{color:#4b5e53}
+.hero form{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.mos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border-radius:var(--r2);overflow:hidden}
+.mos img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#1c4d36}
+@media(max-width:759px){.mos img:nth-child(n+4){display:none}}
+@media(min-width:760px){.mos img{aspect-ratio:4/5}.hero{grid-template-columns:1.2fr 1fr;align-items:center;padding:36px}.mos{grid-template-columns:repeat(3,1fr)}}
+.sec{margin-top:28px}
+.sec>h2{font-size:24px;margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{padding:14px 16px}
+.stat b{display:block;font-family:Fraunces,serif;font-size:30px;line-height:1.1}
+.stat span{color:var(--mute);font-size:14px;font-weight:600}
+.stat .ic{color:var(--primary);margin-bottom:4px}
+.pbar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--surface2);margin:10px 0 6px}
+.pbar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.mode{display:flex;gap:14px;align-items:flex-start;padding:16px;text-decoration:none;color:var(--ink)}
+.mode:hover{border-color:var(--primary)}
+.mode .bub{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--primary-soft);color:var(--primary);flex:none}
+.mode b{display:block;font-size:17px}
+.mode span{color:var(--mute);font-size:14.5px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.cat{position:relative;border-radius:var(--r2);overflow:hidden;border:0;padding:0;aspect-ratio:4/3;background:#1c4d36;color:#fff;text-align:left}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgb(0 0 0/.78))}
+.cat span{position:absolute;left:12px;right:10px;bottom:10px;z-index:1;font-weight:800;line-height:1.2}
+.cat small{display:block;font-weight:600;opacity:.9}
+.potd{display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden}
+.potd img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--surface2)}
+.potd .in{padding:16px 18px}
+.potd h3{font-size:24px}
+@media(min-width:700px){.potd{grid-template-columns:1fr 1.2fr}.potd img{height:100%}}
+/* plants grid */
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.bar select{width:auto}
+.filt{margin-bottom:14px;overflow:hidden}
+.filt summary{list-style:none;display:flex;align-items:center;gap:8px;padding:12px 16px;font-weight:800;min-height:48px}
+.filt summary::-webkit-details-marker{display:none}
+.filt summary .n{background:var(--primary);color:var(--on-primary);border-radius:999px;padding:0 8px;font-size:13px}
+.filt summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid;border-bottom:2px solid;rotate:45deg;translate:0 -3px}
+.filt[open] summary::after{rotate:225deg;translate:0 3px}
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px 24px;padding:4px 16px 16px}
+.fg h3{font-family:Nunito,sans-serif;font-size:14px;color:var(--mute);margin:0 0 8px;font-weight:800;letter-spacing:0}
+.fg .chip{font-size:14px;min-height:38px;padding:5px 12px}
+.res{color:var(--mute);font-size:15px;margin:0 0 12px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}}
+.pc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column;box-shadow:var(--sh1)}
+.pc:hover{border-color:var(--primary)}
+.pc img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--surface2)}
+.pc div{padding:9px 11px 12px}
+.pc b{display:block;font-size:15.5px;line-height:1.25}
+.pc i{display:block;color:var(--mute);font-size:14px;margin-top:2px;line-height:1.3}
+.pc small{display:block;margin-top:6px;font-size:13px;color:var(--mute);font-weight:600}
+.flag{display:inline-block;font-size:12.5px;font-weight:800;border-radius:6px;padding:1px 7px;margin:4px 4px 0 0}
+.f-add{background:var(--info-bg);color:var(--info-ink)}
+.f-ind{background:var(--ok-bg);color:var(--ok)}
+.f-tox{background:var(--bad-bg);color:var(--bad)}
+.f-inv{background:var(--warn-bg);color:var(--warn-ink)}
+.empty{padding:28px 16px;text-align:center;color:var(--mute)}
+/* fiche dialog */
+dialog{border:0;padding:0;background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgb(5 15 10/.72)}
+#dlg{width:100%;max-width:none;height:100%;max-height:none;margin:0;overflow:auto;overscroll-behavior:contain}
+@media(min-width:760px){#dlg{width:min(1040px,94vw);height:auto;max-height:92vh;margin:auto;border-radius:var(--r3)}}
+.fbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:6px;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top));background:var(--surface);border-bottom:1px solid var(--line)}
+.fbar .cnt{margin-right:auto;color:var(--mute);font-weight:700;font-size:14px;padding-left:6px}
+.fbar .ibtn{border:1px solid var(--line)}
+.fbar .ibtn:hover{background:var(--surface2)}
+.fiche{display:grid}
+@media(min-width:760px){.fiche{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#0c2c1e;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{margin:0;flex:0 0 100%;scroll-snap-align:start}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#173d2b}
+.gal figcaption{font-size:12px;color:#b9cfc1;padding:4px 10px 8px}
+.dots{display:flex;justify-content:center;gap:6px;padding:8px 0 0}
+.dots button{width:44px;height:28px;border:0;background:transparent;display:grid;place-items:center}
+.dots button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots button[aria-current=true]::before{background:var(--primary)}
+@media(min-width:760px){.gal{display:grid;align-content:start;gap:4px;overflow:visible}.dots{display:none}}
+.fb{padding:18px 20px 28px}
+.fb h2{font-size:clamp(26px,4vw,32px)}
+.lat{font-style:italic;color:var(--mute);font-size:18px;margin-top:4px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.pill{background:var(--surface2);border-radius:999px;padding:3px 11px;font-size:14px;font-weight:700}
+.facts{display:grid;grid-template-columns:8em minmax(0,1fr);gap:8px 12px;margin:14px 0;font-size:15.5px}
+.facts dt{color:var(--mute);font-weight:800;font-size:13.5px;padding-top:2px}
+.facts dd{margin:0}
+.keep{background:var(--warn-bg);border-left:4px solid var(--accent);padding:10px 14px;border-radius:8px;margin:12px 0}
+.alert{border-radius:8px;padding:9px 12px;margin:8px 0;font-size:15px}
+.a-tox{background:var(--bad-bg)}.a-inv{background:var(--warn-bg)}.a-ind{background:var(--ok-bg)}.a-add{background:var(--info-bg)}
+/* learning panels */
+.panel{display:grid;gap:16px;align-items:start}
+@media(min-width:900px){.panel{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:var(--r3);overflow:hidden;box-shadow:var(--sh2)}
+.stage>img,.stage .ph{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--surface2)}
+.stage .in{padding:16px 18px 20px}
+@media(max-width:899px){.stage>img{max-height:42vh;max-height:42dvh}#v-quiz .vh p,#v-reviser .vh p{display:none}}
+.stage h3{font-size:26px}
+.side{padding:16px 18px}
+.side h2{font-size:20px;margin-bottom:6px}
+.side details summary{font-weight:800;min-height:44px;display:flex;align-items:center}
+.boxes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0}
+.boxes div{background:var(--surface2);border-radius:10px;padding:8px 2px;text-align:center;font-size:12.5px;color:var(--mute);font-weight:700}
+.boxes b{display:block;font-size:22px;color:var(--ink);font-family:Fraunces,serif}
+.choices{display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px}
+@media(min-width:600px){.choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.choices button{display:flex;align-items:center;gap:10px;border:2px solid var(--line);background:var(--surface);border-radius:var(--r2);padding:10px 12px;text-align:left;min-height:56px;font-weight:700}
+.choices button:hover{border-color:var(--primary)}
+.choices kbd{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--surface2);font:800 13px Nunito,sans-serif;color:var(--mute)}
+.choices .good{background:var(--ok-bg);border-color:var(--ok)}
+.choices .bad{background:var(--bad-bg);border-color:var(--bad)}
+.choices button:disabled{cursor:default}
+.choices button:disabled:not(.good):not(.bad){opacity:.6}
+.prog{height:8px;background:var(--surface2);border-radius:999px;overflow:hidden;margin:0 0 8px}
+.prog i{display:block;height:100%;background:var(--primary);border-radius:999px}
+.qmeta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;font-weight:700}
+.answer input{margin-top:12px}
+.fbk{margin-top:14px;font-weight:800;display:flex;align-items:flex-start;gap:8px}.fbk .ic{margin-top:2px}
+.fbk.ok{color:var(--ok)}.fbk.ko{color:var(--bad)}
+.opt{display:flex;gap:10px;align-items:center;margin:8px 0;min-height:44px;font-weight:600}
+.opt input{width:20px;height:20px;accent-color:var(--primary)}
+.misses{margin:8px 0 0;padding-left:20px}.misses li{margin:6px 0}
+.score{font-family:Fraunces,serif;font-size:56px;line-height:1}
+/* bases & taille */
+.bases{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.bases>section{padding:18px 20px}
+.bases h2{font-size:22px;margin-bottom:8px}
+.bases dl{margin:0}.bases dt{font-weight:800;margin-top:12px}.bases dd{margin:2px 0 0;color:var(--mute)}
+.scale{display:grid;gap:8px;margin-top:8px}
+.scale div{display:grid;grid-template-columns:10em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.scale span{height:14px;border-radius:4px;background:var(--primary)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+th{font-size:13.5px;color:var(--mute)}
+.credits{font-size:14px;color:var(--mute);columns:2 320px}
+.credits p,.credits div{margin:0 0 4px;break-inside:avoid}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px;scrollbar-width:thin}
+.tabs .chip{flex:none}
+.tintro{color:var(--mute);max-width:75ch;margin:0 0 14px}
+.tgs{display:grid;gap:14px}
+.tg{padding:16px 20px;scroll-margin-top:76px}
+.tg h2{font-size:22px}
+.tg h2 small{font-family:Nunito,sans-serif;font-size:14px;color:var(--mute);font-weight:700;margin-left:6px}
+.tg dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 14px;margin:12px 0}
+.tg dt{font-weight:800;font-size:14px;color:var(--mute);padding-top:2px}.tg dd{margin:0}
+.tg dd.no{color:var(--bad)}
+.tg .chip{font-size:14px;min-height:38px;padding:4px 12px}
+.tg .chip.hit{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.rm{display:inline-block;font-size:11px;font-weight:800;border-radius:4px;padding:0 5px;line-height:18px}
+.rA{background:var(--info-bg);color:var(--info-ink)}.rB{background:var(--ok-bg);color:var(--ok)}.rM{background:var(--warn-bg);color:var(--warn-ink)}
+.src{font-size:13px;color:var(--mute);margin-top:10px}
+.clem{width:100%;margin:6px 0 10px;font-size:14.5px}
+.tg.flash{outline:3px solid var(--accent)}
+.tjump{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.tjump select{flex:0 1 320px}
+.reslist ul{margin:6px 0 0;padding-left:20px}.reslist li{margin:8px 0}
+.reslist li span{display:block;color:var(--mute);font-size:15px}
+.qtext{font-size:17px;margin:8px 0 0}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom));translate:-50% 0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:700;z-index:60;opacity:0;pointer-events:none}
+.toast.on{opacity:1}
+#menu{border-radius:var(--r3) var(--r3) 0 0;margin:auto auto 0;width:100%;max-width:520px;padding:8px 8px calc(12px + env(safe-area-inset-bottom))}
+#menu a,#menu button{display:flex;align-items:center;gap:14px;padding:12px 14px;min-height:52px;color:var(--ink);text-decoration:none;font-weight:700;border-radius:var(--r1);width:100%;border:0;background:none;text-align:left}
+#menu a:hover,#menu button:hover{background:var(--surface2)}
+#menu .ic{color:var(--primary)}
+#menu hr{border:0;border-top:1px solid var(--line);margin:6px 0}
+footer{border-top:1px solid var(--line);padding:20px 0 calc(var(--nav-h) + 30px);color:var(--mute);font-size:14px}
+@media(min-width:960px){footer{padding-bottom:30px}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-weight:700}.stack td:empty{display:none}.facts{grid-template-columns:7em minmax(0,1fr)}.tg{padding:14px 16px}.tg dl{grid-template-columns:1fr}.tg dt{padding-top:6px}}
+@media(prefers-reduced-motion:no-preference){
+ .btn,.chip,.pc,.mode,.choices button,.cat img,.toast{transition:background-color .15s,border-color .15s,filter .15s,opacity .2s,scale .2s var(--ease)}
+ .pc:hover,.mode:hover{box-shadow:var(--sh2)}
+ .cat:hover img{scale:1.04}
+ .view.on{animation:fade .22s var(--ease)}
+ @keyframes fade{from{opacity:0;translate:0 6px}to{opacity:1;translate:0}}
+ html{scroll-behavior:smooth}
+}
+</style>
+<script>
+try{const t=localStorage.getItem('pl-theme');if(t&&t!=='"auto"')document.documentElement.dataset.theme=JSON.parse(t)}catch{}
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></symbol>
+ <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+ <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></symbol>
+ <symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+ <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
+ <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+ <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+ <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+ <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+ <symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18Z" fill="currentColor"/></symbol>
+ <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+ <symbol id="i-flip" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+ <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol>
+ <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+ <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+ <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+ <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+ <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+</svg>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="hd">
+ <div class="wrap">
+  <a class="logo" href="#accueil" aria-label="Apprendre les plantes, accueil"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#f5b62a"/><path d="M30 50c-9-6-12-17-5-28 6-9 18-10 27-12-1 10-2 22-11 29-4 3-8 4-11 11Z" fill="#0f3d27"/><path d="M16 54c5-12 13-20 25-29" stroke="#0f3d27" stroke-width="4" stroke-linecap="round" fill="none"/></svg><span>Apprendre les plantes</span></a>
+  <nav class="tnav" aria-label="Navigation principale" id="tnav">
+   <a href="#accueil">Accueil</a><a href="#plantes">Plantes</a><a href="#reviser">Réviser</a><a href="#quiz">Quiz</a><a href="#taille">Taille</a><a href="#bases">Les bases</a><a href="#sources">Sources</a>
+  </nav>
+  <button class="ibtn" id="theme" aria-label="Thème : automatique" title="Changer le thème"><svg class="ic"><use href="#i-auto"/></svg></button>
+  <button class="ibtn menu" id="menuBtn" aria-label="Plus de pages" aria-haspopup="dialog"><svg class="ic"><use href="#i-menu"/></svg></button>
+ </div>
+</header>
+<nav class="bnav" aria-label="Navigation principale" id="bnav">
+ <a href="#accueil"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Accueil</a>
+ <a href="#plantes"><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg>Plantes</a>
+ <a href="#reviser"><svg class="ic" aria-hidden="true"><use href="#i-cards"/></svg>Réviser</a>
+ <a href="#quiz"><svg class="ic" aria-hidden="true"><use href="#i-quiz"/></svg>Quiz</a>
+ <a href="#taille"><svg class="ic" aria-hidden="true"><use href="#i-cut"/></svg>Taille</a>
+</nav>
+
+<main class="wrap" id="main" tabindex="-1">
+ <!-- ACCUEIL -->
+ <section class="view" id="v-accueil" aria-labelledby="h-acc">
+  <div class="hero">
+   <div>
+    <h1 id="h-acc">Reconnaître les plantes du paysage</h1>
+    <p><b class="nall">360</b> végétaux d'aménagement paysager en fiches, flashcards et quiz, avec la taille de chacun. Pensé pour le BTS Aménagements paysagers et les chantiers de Haute-Savoie.</p>
+    <form id="hsearch" role="search"><div class="srch"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input class="field" type="search" id="hq" placeholder="Chercher une plante…" aria-label="Chercher une plante par nom, latin ou mot-clé"></div><button class="btn y lg">Chercher</button></form>
+   </div>
+   <div class="mos" id="mosaic" aria-hidden="true"></div>
+  </div>
+
+  <div class="sec">
+   <h2>Ta progression</h2>
+   <div class="stats" id="stats"></div>
+   <div class="card0" style="padding:14px 16px;margin-top:12px">
+    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>Plantes apprises en flashcards</b><span class="muted small" id="pct"></span></div>
+    <div class="pbar" id="pbar" role="img"></div>
+    <div class="legend" id="legend"></div>
+    <div class="row"><a class="btn p lg" href="#reviser"><svg class="ic" aria-hidden="true"><use href="#i-cards"/></svg>Continuer à réviser</a><a class="btn lg" href="#quiz"><svg class="ic" aria-hidden="true"><use href="#i-quiz"/></svg>Lancer un quiz</a></div>
+   </div>
+  </div>
+
+  <div class="sec">
+   <h2>Que veux-tu faire ?</h2>
+   <div class="modes">
+    <a class="mode card0" href="#plantes"><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg></span><span><b>Parcourir les fiches</b><span>Photos, nom latin, famille, exposition, rusticité. Filtres par type, feuillage, usage.</span></span></a>
+    <a class="mode card0" href="#reviser"><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-cards"/></svg></span><span><b>Flashcards</b><span>Répétition espacée : les plantes ratées reviennent plus souvent.</span></span></a>
+    <a class="mode card0" href="#quiz"><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-quiz"/></svg></span><span><b>Quiz</b><span>Photo vers nom commun ou latin, nom latin écrit comme à l'examen.</span></span></a>
+    <a class="mode card0" href="#taille"><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-cut"/></svg></span><span><b>Apprendre la taille</b><span>27 groupes de taille, ramification, vocabulaire et quiz.</span></span></a>
+    <a class="mode card0" href="#bases"><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span><b>Les bases</b><span>Feuillage, exposition, rusticité en Haute-Savoie, adventices, nom latin.</span></span></a>
+    <a class="mode card0" href="#sources"><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></span><span><b>Corrections et sources</b><span>Ce qui a été corrigé, plantes ajoutées, crédits photo.</span></span></a>
+   </div>
+  </div>
+
+  <div class="sec">
+   <h2>La plante du jour</h2>
+   <div class="potd card0" id="potd"></div>
+  </div>
+
+  <div class="sec">
+   <h2>Par catégorie</h2>
+   <div class="cats" id="cats"></div>
+  </div>
+
+  <div class="sec" id="install" hidden>
+   <div class="card0" style="padding:16px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+    <span class="bub" style="display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--primary-soft);color:var(--primary)"><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg></span>
+    <div style="flex:1 1 240px"><b>Sur ton téléphone</b><div class="muted small" id="installTxt">Ajoute le site à l'écran d'accueil pour l'ouvrir comme une appli.</div></div>
+    <button class="btn p" id="installBtn" hidden>Installer</button>
+   </div>
+  </div>
+ </section>
+
+ <!-- PLANTES -->
+ <section class="view" id="v-plantes" aria-labelledby="h-pl">
+  <div class="vh"><div><h1 id="h-pl">Les plantes</h1><p>Touche une carte pour ouvrir la fiche complète.</p></div></div>
+  <div class="bar">
+   <div class="srch"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input class="field" type="search" id="q" placeholder="Nom, latin, famille, mot (haie, parfumé…)" aria-label="Chercher une plante"></div>
+   <select class="field" id="sort" aria-label="Trier les plantes"><option value="nom">Tri : nom commun</option><option value="latin">Tri : nom latin</option><option value="famille">Tri : famille</option><option value="type">Tri : type</option></select>
+  </div>
+  <details class="filt card0" id="filt"><summary>Filtres <span class="n" id="nf" hidden></span></summary><div class="fg" id="fg"></div><div style="padding:0 16px 16px"><button class="btn" id="reset">Tout effacer</button></div></details>
+  <p class="res" id="res" role="status" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+ </section>
+
+ <!-- REVISER -->
+ <section class="view" id="v-reviser" aria-labelledby="h-rv">
+  <div class="vh"><div><h1 id="h-rv">Flashcards</h1><p>Regarde la photo, dis le nom commun et le nom latin, puis retourne la carte.</p></div></div>
+  <div class="panel">
+   <div class="stage" id="fc" aria-live="polite"></div>
+   <div class="side card0">
+    <h2>Ta progression</h2>
+    <p class="muted small" style="margin:0">Boîtes de Leitner : une plante sue monte d'une boîte et revient moins souvent ; une plante ratée retourne en boîte 1.</p>
+    <div class="boxes" id="boxes"></div>
+    <label class="lbl" for="fcType">Paquet</label>
+    <select class="field" id="fcType"></select>
+    <label class="opt"><input type="checkbox" id="fcLatin"> Nom latin au recto (mode inverse)</label>
+    <p class="muted small" style="margin:4px 0 0">Clavier : Espace pour retourner, 1 à revoir, 2 je savais.</p>
+    <div class="row"><button class="btn" id="fcReset">Remettre ce paquet à zéro</button></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- QUIZ -->
+ <section class="view" id="v-quiz" aria-labelledby="h-qz">
+  <div class="vh"><div><h1 id="h-qz">Quiz</h1><p>Les mauvaises réponses proposées sont prises dans le même type de plante : pas de piège trop facile.</p></div></div>
+  <div class="panel">
+   <div class="stage" id="qz" aria-live="polite"></div>
+   <div class="side card0">
+    <h2>Réglages</h2>
+    <label class="lbl" for="qMode">Mode</label>
+    <select class="field" id="qMode">
+     <option value="photo-nom">Photo → nom commun (4 choix)</option>
+     <option value="photo-latin">Photo → nom latin (4 choix)</option>
+     <option value="ecrit">Photo → nom latin écrit (comme à l'examen)</option>
+     <option value="carac">Nom → caractéristique (feuillage, taille, famille…)</option>
+    </select>
+    <label class="lbl" for="qType">Plantes</label>
+    <select class="field" id="qType"></select>
+    <label class="lbl" for="qN">Nombre de questions</label>
+    <select class="field" id="qN"><option>10</option><option selected>20</option><option>40</option></select>
+    <div class="row"><button class="btn p" id="qStart">Nouvelle série</button></div>
+    <p class="muted small" style="margin:12px 0 0">Clavier : touches 1 à 4 pour répondre, Entrée pour continuer.</p>
+   </div>
+  </div>
+ </section>
+
+ <!-- TAILLE -->
+ <section class="view" id="v-taille" aria-labelledby="h-ta">
+  <div class="vh"><div><h1 id="h-ta">La taille</h1><p>Quand et comment tailler chaque plante, d'après les règles professionnelles et la RHS.</p></div></div>
+  <div class="tabs" id="tTabs" role="tablist" aria-label="Rubriques de la taille">
+   <button class="chip" data-t="groupes" role="tab" id="tt-groupes" aria-controls="tp-groupes">Groupes de taille</button><button class="chip" data-t="notions" role="tab" id="tt-notions" aria-controls="tp-notions">Techniques et vocabulaire</button><button class="chip" data-t="tquiz" role="tab" id="tt-tquiz" aria-controls="tp-tquiz">Quiz taille</button><button class="chip" data-t="res" role="tab" id="tt-res" aria-controls="tp-res">Livres et ressources</button>
+  </div>
+  <div class="tp" id="tp-groupes" role="tabpanel" aria-labelledby="tt-groupes">
+   <p class="tintro">Chaque plante est rangée dans un groupe selon <b>sa façon de pousser</b> (par le bout, par la base ou par le milieu des rameaux) et <b>le bois sur lequel elle fleurit</b> (pousses de l'année ou bois de l'an passé). Touche une plante pour ouvrir sa fiche. Lettre après le nom : <span class="rm rA">A</span> acrotone, <span class="rm rB">B</span> basitone, <span class="rm rM">M</span> mésotone. La période dépend du stade de la plante : en altitude, tout se décale de 2 à 4 semaines.</p>
+   <div class="tjump"><div class="srch"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input class="field" type="search" id="tq" placeholder="Trouver une plante : nom ou latin" aria-label="Trouver une plante dans les groupes"></div><select class="field" id="tgo" aria-label="Aller au groupe"></select></div>
+   <div class="tgs" id="tgs"></div>
+  </div>
+  <div class="tp" id="tp-notions" role="tabpanel" aria-labelledby="tt-notions"><div class="bases" id="tnot"></div></div>
+  <div class="tp" id="tp-tquiz" role="tabpanel" aria-labelledby="tt-tquiz">
+   <div class="panel">
+    <div class="stage" id="tqz" aria-live="polite"></div>
+    <div class="side card0">
+     <h2>Réglages</h2>
+     <label class="lbl" for="tqMode">Mode</label>
+     <select class="field" id="tqMode">
+      <option value="groupe">Plante → groupe de taille</option>
+      <option value="ram">Arbuste → mode de ramification</option>
+      <option value="quand">Groupe → quand tailler</option>
+      <option value="def">Définition → mot technique</option>
+     </select>
+     <div class="row"><button class="btn p" id="tqStart">Nouvelle série de 15</button></div>
+     <p class="muted small" style="margin:12px 0 0">Après chaque réponse, la règle du groupe s'affiche.</p>
+    </div>
+   </div>
+  </div>
+  <div class="tp reslist" id="tp-res" role="tabpanel" aria-labelledby="tt-res"></div>
+ </section>
+
+ <!-- BASES -->
+ <section class="view" id="v-bases" aria-labelledby="h-ba">
+  <div class="vh"><div><h1 id="h-ba">Les bases</h1><p>Le vocabulaire des fiches, à connaître avant de réviser.</p></div></div>
+  <div class="bases">
+   <section class="card0"><h2>Le feuillage</h2><dl>
+    <dt>Caduc</dt><dd>Perd ses feuilles à l'automne, nu l'hiver. Pour une vivace : la partie aérienne disparaît, la souche vit. Ex. : hortensia, forsythia, miscanthus.</dd>
+    <dt>Persistant</dt><dd>Garde ses feuilles toute l'année, renouvelées peu à peu. Ex. : laurier-palme, viorne tin, hellébore.</dd>
+    <dt>Semi-persistant</dt><dd>Garde ses feuilles en hiver doux, les perd en grand froid. Ex. : troène de Californie, abélia.</dd>
+    <dt>Marcescent</dt><dd>Feuilles sèches qui restent accrochées jusqu'au printemps. Ex. : charme, hêtre, chêne pubescent.</dd></dl></section>
+   <section class="card0"><h2>Exposition et floraison</h2><dl>
+    <dt>Soleil</dt><dd>Au moins 6 h de soleil direct par jour.</dd>
+    <dt>Mi-ombre</dt><dd>Soleil une partie de la journée, idéalement le matin, ou lumière tamisée.</dd>
+    <dt>Ombre</dt><dd>Moins de 2 à 3 h de soleil direct (sous-bois, mur nord).</dd>
+    <dt>Règle de taille des arbustes à fleurs</dt><dd>Floraison de printemps (sur le bois de l'an passé) : tailler juste après la floraison. Floraison d'été (sur le bois de l'année) : tailler en fin d'hiver. Le détail par plante est dans la rubrique <a href="#taille">Taille</a>.</dd></dl></section>
+   <section class="card0"><h2>Taille adulte</h2>
+    <div class="scale">
+     <div>Petite · jusqu'à 1 m<span style="width:12%"></span></div><div>Moyenne · 1 à 3 m<span style="width:35%"></span></div><div>Grande · 3 à 8 m<span style="width:70%"></span></div><div>Très grande · + 8 m<span style="width:100%"></span></div>
+    </div></section>
+   <section class="card0"><h2>Rusticité en Haute-Savoie</h2><dl>
+    <dt>Très rustique · -20 °C et moins</dt><dd>Aucune protection, même en montagne.</dd>
+    <dt>Rustique · -15 à -19 °C</dt><dd>Sans protection en plaine (bassin annécien, Genevois, Chablais). Prudence au-dessus de 800-1 000 m.</dd>
+    <dt>Assez rustique · -10 à -14 °C</dt><dd>Situation abritée (mur sud, cour), paillage du pied, voile d'hivernage les grands hivers.</dd>
+    <dt>Peu rustique · au-dessus de -10 °C</dt><dd>En pot, rentré hors gel l'hiver.</dd></dl>
+    <p class="muted small" style="margin:12px 0 0">Au-delà du froid, regarde l'humidité l'hiver (olivier, lavandin, tritoma en souffrent plus que du gel) et les gelées tardives d'avril-mai, qui grillent les fleurs des abricotiers, pêchers et magnolias.</p></section>
+   <section class="card0"><h2>Gérer les adventices</h2><dl>
+    <dt>Annuelles</dt><dd>Repartent chaque année de leurs graines (mouron, séneçon, chénopode, pâturin annuel). Racines superficielles : binage par temps sec, arrachage avant les graines, paillage d'au moins 5 cm.</dd>
+    <dt>Vivaces</dt><dd>Repartent de leurs racines, rhizomes ou stolons (liseron, chiendent, prêle, égopode). Sortir toutes les parties souterraines, couper chaque repousse pour épuiser les réserves, ou couvrir (bâche opaque, carton) une saison entière. Pas de motoculteur : il découpe les rhizomes et les multiplie.</dd>
+    <dt>Ce qu'elles indiquent</dt><dd>Renoncule rampante, prêle : sol tassé et humide. Plantain : sol piétiné. Ortie, rumex : sol très riche en azote. Trèfle : gazon qui manque d'azote.</dd>
+    <dt>Déchets</dt><dd>Rhizomes, racines et graines ne vont pas au compost du jardin, qui ne chauffe pas assez pour les tuer : déchetterie ou plateforme de compostage.</dd>
+    <dt>Réglementation (loi Labbé)</dt><dd>Produits phytosanitaires de synthèse interdits depuis 2017 pour les collectivités (espaces verts, voiries, promenades), depuis 2019 pour les particuliers, et depuis juillet 2022 dans la plupart des lieux privés ouverts au public (copropriétés, cimetières, campings, hôpitaux…). Restent autorisés les produits de biocontrôle, à faible risque ou utilisables en agriculture biologique.</dd></dl>
+    <p class="muted small" style="margin:12px 0 0">Méthodes : <a href="https://www.rhs.org.uk/prevention-protection/weeds-non-chemical-control" target="_blank" rel="noopener">RHS, désherbage sans produits chimiques</a> (en anglais).</p></section>
+   <section class="card0"><h2>Lire un nom latin</h2><dl>
+    <dt><i>Hydrangea paniculata</i> 'Renhy'</dt><dd>Genre (majuscule) + espèce (minuscule), en italique. Le cultivar est entre guillemets simples, en romain, avec une majuscule.</dd>
+    <dt><i>Photinia</i> × <i>fraseri</i></dt><dd>Le signe × indique un hybride entre deux espèces.</dd>
+    <dt>Vanille Fraise®</dt><dd>Nom commercial (marque). Le vrai nom du cultivar est 'Renhy'. Les deux se croisent dans les catalogues.</dd>
+    <dt>syn.</dt><dd>Synonyme : ancien nom encore utilisé en pépinière (ex. <i>Rosmarinus officinalis</i> devenu <i>Salvia rosmarinus</i>).</dd>
+    <dt>subsp., var., f.</dt><dd>Sous-espèce, variété botanique, forme : rangs sous l'espèce.</dd></dl></section>
+   <section class="card0"><h2>Les repères des fiches</h2><dl>
+    <dt>Famille</dt><dd>Indiquée pour chaque plante. Elle aide à mémoriser par groupes (Rosacées, Caprifoliacées…) et se demande souvent à l'oral.</dd>
+    <dt><span class="flag f-add">Ajoutée</span></dt><dd>Plante qui n'était pas dans la liste de départ : ajoutée parce qu'elle est courante en Haute-Savoie (haies champêtres, montagne, alignements), en fleurissement, en pot, au bord de l'eau, ou parce qu'il faut la reconnaître pour la gérer (adventices, plantes à éliminer).</dd>
+    <dt><span class="flag f-ind">Indigène</span></dt><dd>Espèce de la flore locale : utile pour les haies champêtres, les projets publics et la biodiversité.</dd>
+    <dt><span class="flag f-tox">Toxique</span></dt><dd>Partie toxique ou irritante : à éviter près des crèches, des écoles et des enclos. Gants pour les latex.</dd>
+    <dt><span class="flag f-inv">Envahissant</span></dt><dd>Se ressème ou s'échappe des jardins ; certaines sont listées comme espèces exotiques envahissantes en Auvergne-Rhône-Alpes.</dd></dl></section>
+  </div>
+ </section>
+
+ <!-- SOURCES -->
+ <section class="view" id="v-sources" aria-labelledby="h-so">
+  <div class="vh"><div><h1 id="h-so">Corrections et sources</h1><p>Ce qui a été corrigé dans la liste de départ, les plantes ajoutées et l'origine des photos.</p></div></div>
+  <div class="card0" style="padding:16px 18px">
+   <h2 style="font-size:22px;margin-bottom:6px">Corrections apportées</h2>
+   <p class="muted">Chaque ligne indique l'ancienne valeur, la nouvelle et la raison.</p>
+   <table class="stack" id="fixes"><thead><tr><th>Plante</th><th>Champ</th><th>Avant</th><th>Après</th><th>Pourquoi</th></tr></thead><tbody></tbody></table>
+  </div>
+  <div class="card0" style="padding:16px 18px;margin-top:14px">
+   <h2 style="font-size:22px;margin-bottom:6px">Plantes ajoutées (<span class="nadd">124</span>)</h2>
+   <p class="muted">Pas dans la liste de départ. Filtre « Ajoutée » dans les fiches pour les voir seules.</p>
+   <div class="credits" id="added"></div>
+  </div>
+  <div class="card0" style="padding:16px 18px;margin-top:14px">
+   <h2 style="font-size:22px;margin-bottom:6px">Crédits photo</h2>
+   <p class="muted">Photos sous licence Creative Commons, issues d'iNaturalist, utilisées sans but commercial avec le nom de leur auteur. Pour les cultivars, la photo montre parfois l'espèce type quand aucune photo libre du cultivar n'existait : c'est indiqué sous la photo.</p>
+   <div class="credits" id="credits"></div>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap">Site de révision gratuit et sans publicité. Ta progression est gardée sur ton appareil uniquement (aucun compte, aucune donnée envoyée). Photos : auteurs iNaturalist, licences Creative Commons (voir <a href="#sources">Sources</a>).</div></footer>
+
+<dialog id="dlg" aria-label="Fiche plante"></dialog>
+<dialog id="menu" aria-label="Plus de pages">
+ <a href="#accueil"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Accueil</a>
+ <a href="#plantes"><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg>Plantes</a>
+ <a href="#reviser"><svg class="ic" aria-hidden="true"><use href="#i-cards"/></svg>Réviser (flashcards)</a>
+ <a href="#quiz"><svg class="ic" aria-hidden="true"><use href="#i-quiz"/></svg>Quiz</a>
+ <a href="#taille"><svg class="ic" aria-hidden="true"><use href="#i-cut"/></svg>Taille</a>
+ <a href="#bases"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>Les bases</a>
+ <a href="#sources"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>Corrections et sources</a>
+ <hr>
+ <button id="menuClose"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Fermer</button>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon=(n,c='ic')=>`<svg class="${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const TYPES=['Arbre','Fruitier','Arbuste','Conifère','Grimpante','Graminée','Vivace','Fleurissement','Aromatique','Aquatique','Adventice','À éliminer'];
+const PL={'Arbre':'arbres','Fruitier':'fruitiers','Arbuste':'arbustes','Conifère':'conifères','Grimpante':'grimpantes','Graminée':'graminées','Vivace':'vivaces','Fleurissement':'annuelles et bulbes','Aromatique':'aromatiques','Aquatique':'aquatiques et noues','Adventice':'adventices','À éliminer':'à éliminer'};
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+let P=[],FIX=[],T=null,GT={},BYID={};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const src=ph=>ph?(ph.f||ph.u||''):'';
+const img=(p,k=0)=>src(p.photos?.[k])||src(p.photos?.[0]);
+const thumb=p=>p.t||img(p);
+const PACK={};
+function loadPack(n){return PACK[n]??=fetch(`img/pack${n}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(J=>{for(const p of P)for(const ph of p.photos||[])if(ph.pk===n&&J[ph.o])ph.u='data:image/webp;base64,'+J[ph.o]}).catch(()=>{delete PACK[n]})}
+async function loadAllPacks(){const ns=[...new Set(P.flatMap(p=>(p.photos||[]).map(ph=>ph.pk)).filter(n=>n!=null))];for(const n of ns)await loadPack(n)}
+const toastEl=$('#toast');let tt;
+function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),2200)}
+
+/* ---------- stats ---------- */
+const ST=store.get('pl-stats',{days:[],qn:0,qok:0,best:0});
+const today=()=>new Date().toISOString().slice(0,10);
+function mark(ok,isQuiz){const d=today();if(!ST.days.includes(d)){ST.days.push(d);ST.days=ST.days.slice(-120)}if(isQuiz){ST.qn++;if(ok)ST.qok++}store.set('pl-stats',ST)}
+function streak(){const s=new Set(ST.days);let n=0;const d=new Date();if(!s.has(d.toISOString().slice(0,10)))d.setDate(d.getDate()-1);while(s.has(d.toISOString().slice(0,10))){n++;d.setDate(d.getDate()-1)}return n}
+
+/* ---------- theme ---------- */
+const THEMES=['auto','light','dark'],TL={auto:'automatique',light:'clair',dark:'sombre'},TI={auto:'auto',light:'sun',dark:'moon'};
+let theme=store.get('pl-theme','auto');
+function applyTheme(){const r=document.documentElement;if(theme==='auto')delete r.dataset.theme;else r.dataset.theme=theme;const b=$('#theme');b.innerHTML=icon(TI[theme]);b.setAttribute('aria-label','Thème : '+TL[theme]+'. Changer');const dark=theme==='dark'||(theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.querySelector('meta[name=theme-color]').content=dark?'#0a2c1c':'#0f3d27'}
+$('#theme').addEventListener('click',()=>{theme=THEMES[(THEMES.indexOf(theme)+1)%3];store.set('pl-theme',theme);applyTheme();toast('Thème '+TL[theme])});
+applyTheme();
+
+/* ---------- menu ---------- */
+const menu=$('#menu');
+$('#menuBtn').addEventListener('click',()=>menu.showModal());
+menu.addEventListener('click',e=>{if(e.target===menu||e.target.closest('a,#menuClose'))menu.close()});
+
+/* ---------- plantes ---------- */
+const FILTERS=[
+ ['Type','type',TYPES],
+ ['Feuillage','feuil',['Caduc','Persistant','Semi-persistant','Marcescent','Annuelle','Bisannuelle']],
+ ['Fleurit en','saisons',['hiver','printemps','été','automne']],
+ ['Exposition','expo',['soleil','mi-ombre','ombre']],
+ ['Sol','sols',['calcaire','acide','sec','humide']],
+ ['Taille adulte','taille',['Petite','Moyenne','Grande','Très grande']],
+ ['Usage','tags',['Haie','Couvre-sol','Mellifère','Parfumé',"Couleur d'automne",'Fruits décoratifs','Pot, jardinière','Talus, rocaille',"Écorce ou rameaux d'hiver"]],
+ ['Ramification (arbustes)','ram',['Acrotone','Basitone','Mésotone']],
+ ['Repères','flags',['Ajoutée','Indigène','Toxique','Envahissant']]
+];
+const sel=store.get('pl-filters',{});
+function flagsOf(p){const f=[];if(p.ajout)f.push('Ajoutée');if(p.indigene!=null)f.push('Indigène');if(p.toxique)f.push('Toxique');if(p.envahissant)f.push('Envahissant');return f}
+const FC={'Ajoutée':'f-add','Indigène':'f-ind','Toxique':'f-tox','Envahissant':'f-inv'};
+function drawFilters(){
+ $('#fg').innerHTML=FILTERS.map(([lab,key,vals])=>`<div role="group" aria-label="${esc(lab)}"><h3>${lab}</h3><div class="chips">${vals.map(v=>{const on=(sel[key]||[]).includes(v);return `<button class="chip" data-k="${key}" data-v="${esc(v)}" aria-pressed="${on}">${on?icon('check','ic s'):''}${esc(v)}</button>`}).join('')}</div></div>`).join('');
+ const n=Object.values(sel).reduce((a,v)=>a+(v?.length||0),0);$('#nf').hidden=!n;$('#nf').textContent=n;
+}
+const fold=s=>String(s||'').toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
+function match(p){
+ for(const [,key,] of FILTERS){
+  const want=sel[key];if(!want?.length)continue;
+  const have=key==='flags'?flagsOf(p):[].concat(p[key]??[]);
+  if(key==='type'||key==='feuil'||key==='taille'||key==='ram'){if(!want.some(w=>have.includes(w)))return false}
+  else if(!want.every(w=>have.includes(w)))return false;
+ }
+ const q=fold($('#q').value.trim());
+ if(q){const blob=fold([p.nom,p.latin,p.famille,p.retenir,p.fleur,p.sol,p.sous,p.type,p.tags.join(' ')].join(' '));if(!q.split(/\s+/).every(w=>blob.includes(w)))return false}
+ return true;
+}
+let shown=[];
+function cardHTML(p){return `<button class="pc" data-id="${p.id}"><img loading="lazy" decoding="async" width="360" height="270" src="${esc(thumb(p))}" alt=""><div><b>${esc(p.nom)}</b><i>${esc(p.latin)}</i><small>${esc(p.type)} · ${esc(p.feuil)}</small>${flagsOf(p).map(f=>`<span class="flag ${FC[f]}">${f}</span>`).join('')}</div></button>`}
+function drawGrid(){
+ const s=$('#sort').value;
+ shown=P.filter(match).sort((a,b)=>s==='type'?TYPES.indexOf(a.type)-TYPES.indexOf(b.type)||a.nom.localeCompare(b.nom,'fr'):String(a[s]??'').localeCompare(String(b[s]??''),'fr'));
+ $('#res').textContent=`${shown.length} plante${shown.length>1?'s':''} sur ${P.length}`;
+ $('#grid').innerHTML=shown.length?shown.map(cardHTML).join(''):`<div class="empty" style="grid-column:1/-1"><p><b>Aucune plante ne correspond.</b></p><button class="btn" id="reset2">Effacer la recherche et les filtres</button></div>`;
+ store.set('pl-filters',sel);
+}
+function clearAll(){for(const k in sel)delete sel[k];$('#q').value='';drawFilters();drawGrid()}
+$('#fg').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k,v=b.dataset.v;sel[k]=sel[k]||[];sel[k]=sel[k].includes(v)?sel[k].filter(x=>x!==v):[...sel[k],v];drawFilters();drawGrid();$(`#fg [data-k="${k}"][data-v="${CSS.escape(v)}"]`)?.focus()});
+$('#reset').addEventListener('click',clearAll);
+let qT;$('#q').addEventListener('input',()=>{clearTimeout(qT);qT=setTimeout(drawGrid,120)});$('#sort').addEventListener('change',drawGrid);
+$('#grid').addEventListener('click',e=>{if(e.target.id==='reset2')return clearAll();const c=e.target.closest('.pc');if(c)openFiche(+c.dataset.id,shown)});
+$('#hsearch').addEventListener('submit',e=>{e.preventDefault();$('#q').value=$('#hq').value;location.hash='plantes';drawGrid()});
+
+/* ---------- fiche ---------- */
+const dlg=$('#dlg');let ctx=[],cur=0,opener=null;
+function ficheHTML(p){
+ const f=(k,v)=>v?`<dt>${k}</dt><dd>${esc(v)}</dd>`:'';
+ const ph=(p.photos||[]).filter(src);
+ return `<div class="fbar"><span class="cnt">${ctx.length>1?`${cur+1} / ${ctx.length}`:''}</span>
+ ${ctx.length>1?`<button class="ibtn" data-go="-1" aria-label="Plante précédente">${icon('left')}</button><button class="ibtn" data-go="1" aria-label="Plante suivante">${icon('right')}</button>`:''}
+ <button class="ibtn" data-share aria-label="Partager cette fiche">${icon('share')}</button><button class="ibtn" data-close aria-label="Fermer la fiche">${icon('x')}</button></div>
+ <div class="fiche"><div><div class="gal" id="gal" tabindex="0" aria-label="Photos">${ph.map((x,i)=>`<figure><img src="${esc(src(x))}" width="960" height="720" alt="${esc(p.nom)}, photo ${i+1}"><figcaption>${esc(x.c)}</figcaption></figure>`).join('')}</div>
+ ${ph.length>1?`<div class="dots">${ph.map((_,i)=>`<button data-ph="${i}" aria-label="Photo ${i+1}" aria-current="${i===0}"></button>`).join('')}</div>`:''}</div>
+ <div class="fb"><h2 id="fh">${esc(p.nom)}</h2><div class="lat">${esc(p.latin)}</div>
+ <div class="pills"><span class="pill">${esc(p.type)}${p.sous?' · '+esc(p.sous):''}</span><span class="pill">${esc(p.feuil)}</span><span class="pill">${esc(p.taille)}</span>${p.famille?`<span class="pill">${esc(p.famille)}</span>`:''}</div>
+ ${p.retenir?`<div class="keep"><b>À retenir</b><br>${esc(p.retenir)}</div>`:''}
+ <dl class="facts">${f('Floraison',p.flor)}${f('Fleurs',p.fleur)}${f('Exposition',p.expo.join(', '))}${f('Taille adulte',p.dim)}${f('Rusticité',p.rust)}${f('Sol',p.sol)}${f(p.type==='À éliminer'?"Comment l'éliminer":p.type==='Adventice'?'Comment la gérer':'Quand tailler',p.tailler)}${p.ram?`<dt>Ramification</dt><dd>${esc(p.ram)}</dd>`:''}${p.gt&&GT[p.gt]?`<dt>Groupe de taille</dt><dd><a href="#taille" data-gt="${p.gt}">${esc(GT[p.gt].nom)}</a>${p.clem?` · clématite du groupe ${p.clem}`:''}</dd>`:''}${f('Récolte',p.recolte)}${f('Usages',p.tags.join(', '))}</dl>
+ ${p.ajout?`<div class="alert a-add"><b>Ajoutée</b> : pas dans la liste de départ.</div>`:''}
+ ${p.indigene!=null?`<div class="alert a-ind"><b>Indigène</b> en Haute-Savoie${p.indigene?' : '+esc(p.indigene):''}.</div>`:''}
+ ${p.toxique?`<div class="alert a-tox"><b>Toxique</b> : ${esc(p.toxique)}.</div>`:''}
+ ${p.envahissant?`<div class="alert a-inv"><b>Attention</b> : ${esc(p.envahissant)}</div>`:''}
+ </div></div>`;
+}
+function openFiche(id,list){opener=document.activeElement;ctx=list&&list.length?list:P;cur=Math.max(0,ctx.findIndex(p=>p.id===id));if(cur<0)ctx=[BYID[id]];showFiche();if(!dlg.open)dlg.showModal();dlg.querySelector('[data-close]').focus()}
+function showFiche(){const p=ctx[cur];const pk=p.photos?.find(ph=>ph.pk!=null&&!ph.u);if(pk)loadPack(pk.pk).then(()=>{if(dlg.open&&ctx[cur]===p)showFiche()});const foc=document.activeElement?.dataset?.go;dlg.innerHTML=ficheHTML(p);dlg.setAttribute('aria-label','Fiche : '+p.nom);dlg.scrollTop=0;if(foc)dlg.querySelector(`[data-go="${foc}"]`)?.focus();const g=$('#gal');g?.addEventListener('scroll',()=>{const i=Math.round(g.scrollLeft/g.clientWidth);dlg.querySelectorAll('[data-ph]').forEach(d=>d.setAttribute('aria-current',+d.dataset.ph===i))},{passive:true})}
+function go(d){cur=(cur+d+ctx.length)%ctx.length;showFiche()}
+async function share(p){const url=location.href.split('#')[0]+'#p/'+p.id;try{if(navigator.share){await navigator.share({title:p.nom+' · Apprendre les plantes',url});return}await navigator.clipboard.writeText(url);toast('Lien copié')}catch(e){if(e?.name!=='AbortError')toast(url)}}
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))return dlg.close();if(e.target.closest('[data-share]'))return share(ctx[cur]);const gl=e.target.closest('[data-gt]');if(gl){e.preventDefault();dlg.close();return goGroup(gl.dataset.gt)}const g=e.target.closest('[data-go]');if(g)return go(+g.dataset.go);const d=e.target.closest('[data-ph]');if(d){const gal=$('#gal');gal.scrollTo({left:gal.clientWidth*+d.dataset.ph,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
+dlg.addEventListener('close',()=>{if(location.hash.startsWith('#p/'))history.replaceState(null,'','#plantes');opener?.focus?.()});
+document.addEventListener('keydown',e=>{if(!dlg.open||ctx.length<2)return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+
+/* ---------- flashcards (Leitner) ---------- */
+const LB=store.get('pl-leitner',{});const GAP=[0,1,3,7,15];let tick=store.get('pl-tick',0);
+function deck(){const t=$('#fcType').value;return P.filter(p=>t==='all'||p.type===t)}
+function boxOf(p){return LB[p.id]?.b||1}
+function nextCard(){
+ const d=deck();
+ const due=d.filter(p=>!LB[p.id]||tick-LB[p.id].t>=GAP[boxOf(p)-1]);
+ const pool=(due.length?due:d).filter(p=>p!==fcCard||d.length<2);
+ const minBox=Math.min(...pool.map(boxOf));
+ return shuffle(pool.filter(p=>boxOf(p)===minBox))[0];
+}
+let fcCard=null,fcFlip=false,fcSide=0;
+function drawBoxes(){const d=deck();$('#boxes').innerHTML=[1,2,3,4,5].map(b=>`<div><b>${d.filter(p=>b===1?boxOf(p)===1:boxOf(p)===b).length}</b>boîte ${b}</div>`).join('')}
+function drawFC(focus){
+ const p=fcCard;if(!p)return;
+ const inv=$('#fcLatin').checked;
+ $('#fc').innerHTML=`<img src="${esc(img(p,fcSide))}" width="960" height="720" alt="${fcFlip?esc(p.nom):'Plante à reconnaître'}"><div class="in">${!fcFlip?
+  (inv?`<h3><i>${esc(p.latin)}</i></h3><p class="muted">Quel est son nom commun, son type, son feuillage ?</p>`:`<h3>Quelle est cette plante ?</h3><p class="muted">Dis le nom commun et le nom latin, puis retourne la carte.</p>`)+`<div class="row"><button class="btn p lg" id="flip">${icon('flip')}Retourner</button>${p.photos?.length>1?`<button class="btn lg" id="other">${icon('image')}Autre photo</button>`:''}</div>`:
+  `<h3>${esc(p.nom)}</h3><div class="lat">${esc(p.latin)}</div><div class="pills"><span class="pill">${esc(p.type)}</span><span class="pill">${esc(p.feuil)}</span>${p.famille?`<span class="pill">${esc(p.famille)}</span>`:''}<span class="pill">${esc(p.expo.join(', '))}</span></div>${p.retenir?`<div class="keep">${esc(p.retenir)}</div>`:''}<p style="margin:12px 0 0;font-weight:700">Tu la connaissais ?</p><div class="row"><button class="btn y lg" id="ko">À revoir</button><button class="btn p lg" id="ok">${icon('check')}Je savais</button><button class="btn lg" id="seeF">Fiche complète</button></div>`}</div>`;
+ drawBoxes();if(focus)$('#fc').querySelector(fcFlip?'#ok':'#flip')?.focus({preventScroll:true});
+}
+function fcNew(f){fcCard=nextCard();fcFlip=false;fcSide=fcCard?.photos?.length>1&&Math.random()<.5?1:0;drawFC(f)}
+function fcAnswer(ok){const p=fcCard,b=boxOf(p);LB[p.id]={b:ok?Math.min(5,b+1):1,t:++tick};store.set('pl-leitner',LB);store.set('pl-tick',tick);mark(ok,false);fcNew(true)}
+$('#fc').addEventListener('click',e=>{const id=e.target.closest('button')?.id;if(id==='flip'){fcFlip=true;drawFC(true)}if(id==='other'){fcSide=1-fcSide;drawFC()}if(id==='ok')fcAnswer(true);if(id==='ko')fcAnswer(false);if(id==='seeF')openFiche(fcCard.id,[fcCard])});
+document.addEventListener('keydown',e=>{if(location.hash!=='#reviser'||dlg.open||menu.open||e.target.matches('input,select,textarea'))return;if(e.key===' '&&!fcFlip){e.preventDefault();fcFlip=true;drawFC(true)}else if(fcFlip&&e.key==='1')fcAnswer(false);else if(fcFlip&&e.key==='2')fcAnswer(true)});
+$('#fcType').addEventListener('change',()=>{store.set('pl-fctype',$('#fcType').value);fcNew()});
+$('#fcLatin').addEventListener('change',()=>drawFC());
+$('#fcReset').addEventListener('click',()=>{if(!confirm('Remettre ce paquet à zéro ? Ta progression sur ces plantes sera effacée.'))return;deck().forEach(p=>delete LB[p.id]);store.set('pl-leitner',LB);fcNew();toast('Paquet remis à zéro')});
+
+/* ---------- quiz ---------- */
+let Q=[],qi=0,score=0,miss=[],answered=false;
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/\(.*?\)|syn\..*$/g,'').replace(/['‘’"×]/g,' ').replace(/\b(x|subsp|var|f)\b\.?/g,' ').replace(/\s+/g,' ').trim();
+const genSp=s=>norm(s).split(' ').slice(0,2).join(' ');
+const CARAC=[
+ ['Quel est son feuillage ?',p=>p.feuil,['Caduc','Persistant','Semi-persistant','Marcescent']],
+ ['Quelle est sa taille adulte ?',p=>p.taille,['Petite','Moyenne','Grande','Très grande']],
+ ['Quel est son type ?',p=>p.type,TYPES],
+ ['Quand fleurit-elle surtout ?',p=>p.saisons.length===1?p.saisons[0]:null,['hiver','printemps','été','automne']],
+ ['Quelle est sa famille ?',p=>p.famille,null]
+];
+function buildQuiz(){
+ const t=$('#qType').value,mode=$('#qMode').value,n=+$('#qN').value;
+ const pool=P.filter(p=>(t==='all'||p.type===t)&&p.photos?.length);
+ Q=shuffle(pool).slice(0,n).map(p=>{
+  const same=shuffle(P.filter(o=>o.id!==p.id&&o.type===p.type));
+  const side=p.photos.length>1&&Math.random()<.5?1:0;
+  if(mode==='photo-nom'||mode==='photo-latin'){const k=mode==='photo-nom'?'nom':'latin';const wrong=[];for(const o of same.concat(shuffle(P))){if(o.id!==p.id&&!wrong.some(w=>w[k]===o[k])&&o[k]!==p[k])wrong.push(o);if(wrong.length===3)break}return{p,mode,k,opts:shuffle([p,...wrong]).map(o=>o[k]),good:p[k],side}}
+  if(mode==='ecrit')return{p,mode,side};
+  const cs=shuffle(CARAC).find(c=>c[1](p)&&(!c[2]||c[2].includes(c[1](p))));const good=cs[1](p);
+  let opts=cs[2]?cs[2].slice():[...new Set([good,...shuffle(P.map(o=>o.famille).filter(f=>f&&f!==good)).slice(0,3)])];
+  if(opts.length>4)opts=[good,...shuffle(opts.filter(o=>o!==good)).slice(0,3)];
+  return{p,mode,q:cs[0],opts:shuffle(opts),good,side:0};
+ });
+ qi=0;score=0;miss=[];drawQ(true);
+}
+const head=(i,n,s)=>`<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${i}" aria-label="Progression"><i style="width:${i/n*100}%"></i></div><div class="qmeta"><span>Question ${i+1} / ${n}</span><span>Score ${s}</span></div>`;
+const choicesHTML=(opts,lat)=>`<div class="choices">${opts.map((o,i)=>`<button data-o="${esc(o)}"><kbd>${i+1}</kbd><span>${lat?'<i>'+esc(o)+'</i>':esc(o)}</span></button>`).join('')}</div>`;
+function endHTML(sc,n,missL,againId){const pc=n?Math.round(sc/n*100):0;return `<div class="in" style="text-align:center;padding:28px 18px">${icon('trophy')}<div class="score">${sc} / ${n}</div><p class="muted" style="margin:6px 0 14px">${pc>=90?'Excellent !':pc>=70?'Bien joué.':pc>=50?'Pas mal, encore un effort.':'À retravailler : refais une série.'}</p>${missL?.length?`<div style="text-align:left"><p style="margin:0"><b>À revoir :</b></p><ul class="misses">${missL.map(p=>`<li><a href="#p/${p.id}" data-f="${p.id}">${esc(p.nom)}</a> · <i>${esc(p.latin)}</i></li>`).join('')}</ul></div>`:''}<div class="row" style="justify-content:center"><button class="btn p lg" id="${againId}">Nouvelle série</button></div></div>`}
+function drawQ(focus){
+ const el=$('#qz');
+ if(qi>=Q.length){el.innerHTML=endHTML(score,Q.length,miss,'again');const pc=Q.length?score/Q.length:0;if(Q.length>=10&&pc*100>ST.best){ST.best=Math.round(pc*100);store.set('pl-stats',ST)}$('#again').focus();return}
+ const x=Q[qi];answered=false;
+ const h=head(qi,Q.length,score);
+ if(x.mode==='carac')el.innerHTML=`<img src="${esc(img(x.p))}" width="960" height="720" alt="${esc(x.p.nom)}"><div class="in">${h}<h3 style="margin-top:8px">${esc(x.p.nom)}</h3><p class="qtext"><b>${esc(x.q)}</b></p>${choicesHTML(x.opts)}<div id="fb"></div></div>`;
+ else if(x.mode==='ecrit')el.innerHTML=`<img src="${esc(img(x.p,x.side))}" width="960" height="720" alt="Plante à reconnaître"><div class="in">${h}<h3 style="margin-top:8px">Nom latin ?</h3><form class="answer" id="af"><input class="field" id="ain" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Genre espèce, ex. Carpinus betulus" aria-label="Ta réponse : nom latin"><div class="row"><button class="btn p lg">Valider</button><button type="button" class="btn lg" id="skip">Je ne sais pas</button></div></form><div id="fb"></div></div>`;
+ else el.innerHTML=`<img src="${esc(img(x.p,x.side))}" width="960" height="720" alt="Plante à reconnaître"><div class="in">${h}<h3 style="margin-top:8px">${x.k==='nom'?'Quelle est cette plante ?':'Quel est son nom latin ?'}</h3>${choicesHTML(x.opts,x.k==='latin')}<div id="fb"></div></div>`;
+ if(focus)(x.mode==='ecrit'?$('#ain'):el.querySelector('[data-o]'))?.focus({preventScroll:true});
+}
+function result(ok,extra=''){
+ const x=Q[qi];answered=true;if(ok)score++;else miss.push(x.p);mark(ok,true);
+ $('#qz').querySelectorAll('[data-o]').forEach(o=>o.disabled=true);
+ $('#fb').innerHTML=`<div class="fbk ${ok?'ok':'ko'}">${icon(ok?'check':'x')}<span>${ok?'Bonne réponse':'Raté'} : ${esc(x.p.nom)} · <i>${esc(x.p.latin)}</i></span></div>${extra}${x.p.retenir?`<div class="keep">${esc(x.p.retenir)}</div>`:''}<div class="row"><button class="btn p lg" id="next">Suivante ${icon('arrow')}</button><button class="btn lg" data-f="${x.p.id}">Fiche</button></div>`;
+ $('#next').focus({preventScroll:true});$('#next').scrollIntoView({block:'nearest'});
+}
+function pick(b){
+ const x=Q[qi],ok=b.dataset.o===x.good;
+ $('#qz').querySelectorAll('[data-o]').forEach(o=>{if(o.dataset.o===x.good)o.classList.add('good');else if(o===b)o.classList.add('bad')});
+ result(ok,x.mode==='carac'&&!ok?`<div style="margin-top:6px">Réponse : <b>${esc(x.good)}</b></div>`:'');
+}
+$('#qz').addEventListener('click',e=>{
+ const t=e.target.closest('button,a');if(!t)return;
+ if(t.id==='again')return buildQuiz();
+ if(t.id==='next'){qi++;return drawQ(true)}
+ if(t.dataset.f){e.preventDefault();return openFiche(+t.dataset.f,miss.length&&qi>=Q.length?miss:[BYID[t.dataset.f]])}
+ if(t.id==='skip'&&!answered)return result(false,`<div style="margin-top:6px">Réponse : <i>${esc(Q[qi].p.latin)}</i></div>`);
+ if(t.dataset.o!=null&&!answered)pick(t);
+});
+$('#qz').addEventListener('submit',e=>{e.preventDefault();if(answered)return;const x=Q[qi];const a=genSp($('#ain').value),g=genSp(x.p.latin);if(!a){$('#ain').focus();return}const genus=a.split(' ')[0]===g.split(' ')[0];const ok=a===g;result(ok,!ok&&genus?'<div style="margin-top:6px">Le genre est juste, pas l\'espèce.</div>':'')});
+$('#qStart').addEventListener('click',buildQuiz);
+document.addEventListener('keydown',e=>{if(location.hash!=='#quiz'||dlg.open||menu.open)return;if(e.target.matches('input,select,textarea'))return;const x=Q[qi];if(!x)return;if(!answered&&/^[1-4]$/.test(e.key)){const b=$('#qz').querySelectorAll('[data-o]')[e.key-1];if(b){e.preventDefault();pick(b)}}else if(answered&&e.key==='Enter'&&e.target.id!=='next'&&!e.target.dataset.f){e.preventDefault();qi++;drawQ(true)}});
+
+/* ---------- taille ---------- */
+const SHORT={PE1:'Règles pro P.E.1 (arbres)',PE2:'Règles pro P.E.2 (arbustes)',PC:'Plante & Cité 2021',VD:'Canton de Vaud, fiche C7'};
+const srcLinks=ks=>`<div class="src">Sources : ${ks.map(k=>{const x=T.src[k];return `<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(SHORT[k]||x.t)}</a>`}).join(' · ')}</div>`;
+let tTab='groupes';const TABS=['groupes','notions','tquiz','res'];
+function showTab(t,focus){tTab=t;document.querySelectorAll('#tTabs [role=tab]').forEach(b=>{const on=b.dataset.t===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&focus)b.focus()});document.querySelectorAll('#v-taille .tp').forEach(d=>d.hidden=d.id!=='tp-'+t);if(t==='tquiz'&&!TQ.length)buildTQ()}
+$('#tTabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)showTab(b.dataset.t)});
+$('#tTabs').addEventListener('keydown',e=>{const i=TABS.indexOf(tTab);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();showTab(TABS[(i+(e.key==='ArrowRight'?1:3))%4],true)}});
+function drawTaille(){
+ const by={};for(const p of P)if(p.gt)(by[p.gt]=by[p.gt]||[]).push(p);
+ $('#tgo').innerHTML='<option value="">Aller au groupe…</option>'+T.groupes.map(g=>`<option value="${g.id}">${esc(g.nom)} (${(by[g.id]||[]).length})</option>`).join('');
+ $('#tgs').innerHTML=T.groupes.map(g=>{const L=(by[g.id]||[]).sort((a,b)=>a.nom.localeCompare(b.nom,'fr'));return `<article class="tg card0" id="g-${g.id}"><h2>${esc(g.nom)}<small>${L.length} plante${L.length>1?'s':''}</small></h2>
+  <dl><dt>Quand</dt><dd>${esc(g.quand)}</dd><dt>Comment</dt><dd>${esc(g.comment)}</dd><dt>À éviter</dt><dd class="no">${esc(g.eviter)}</dd></dl>
+  ${g.id==='grimp'?`<table class="clem stack"><thead><tr><th>Clématites</th><th>Floraison</th><th>Taille</th></tr></thead><tbody>${T.clem.map(c=>`<tr><td><b>${esc(c.g)}</b></td><td>${esc(c.quoi)}</td><td>${esc(c.taille)}</td></tr>`).join('')}</tbody></table>`:''}
+  <div class="chips">${L.map(p=>`<button class="chip" data-f="${p.id}" data-n="${esc(fold(p.nom+' '+p.latin))}" title="${esc(p.latin)}${p.ram?' · '+esc(p.ram):''}">${esc(p.nom)}${p.ram?` <span class="rm r${p.ram[0]}" aria-label="${esc(p.ram)}">${p.ram[0]}</span>`:''}</button>`).join('')}</div>${srcLinks(g.src)}</article>`}).join('');
+ $('#tnot').innerHTML=T.notions.map(n=>`<section class="card0"><h2>${esc(n.titre)}</h2><dl>${n.items.map(i=>`<dt>${esc(i.t)}</dt><dd>${esc(i.d)}</dd>`).join('')}</dl>${srcLinks(n.src)}</section>`).join('');
+ const R=T.res;
+ $('#tp-res').innerHTML=`<div class="bases">
+  <section class="card0"><h2>Documents de référence (gratuits)</h2><ul>${R.docs.map(([k,d])=>`<li><a href="${esc(T.src[k].u)}" target="_blank" rel="noopener"><b>${esc(T.src[k].t)}</b></a><span>${esc(d)}</span></li>`).join('')}</ul></section>
+  <section class="card0"><h2>Livres</h2><ul>${R.livres.map(([t,d])=>`<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ul></section>
+  <section class="card0"><h2>Vidéos</h2><ul>${R.videos.map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul><p class="muted small" style="margin:8px 0 0">Pas de vidéo en français retenue : aucune n'a pu être vérifiée comme sûre.</p></section>
+  <section class="card0"><h2>Guides en ligne</h2><ul>${R.sites.map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}${['RHSE','RHSH','RHSCO','RHSCL','RHSCM','RHSR','RHSA','RHSGR','RHSV','RHSD','RHSB','RHSP','RHSWI'].filter(k=>T.src[k]).map(k=>`<li><a href="${esc(T.src[k].u)}" target="_blank" rel="noopener">${esc(T.src[k].t)}</a> (en anglais)</li>`).join('')}</ul></section></div>`;
+}
+$('#tgs').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const g=b.closest('.tg').id.slice(2);openFiche(+b.dataset.f,P.filter(p=>p.gt===g).sort((a,c)=>a.nom.localeCompare(c.nom,'fr')))});
+$('#tgo').addEventListener('change',e=>{if(e.target.value)goGroup(e.target.value);e.target.value=''});
+let tqT;$('#tq').addEventListener('input',e=>{clearTimeout(tqT);tqT=setTimeout(()=>{const q=fold(e.target.value.trim());let first=null;document.querySelectorAll('#tgs [data-n]').forEach(b=>{const hit=q.length>1&&q.split(/\s+/).every(w=>b.dataset.n.includes(w));b.classList.toggle('hit',hit);if(hit&&!first)first=b});if(first)first.closest('.tg').scrollIntoView({block:'start'})},200)});
+function goGroup(id){if(location.hash!=='#taille')location.hash='taille';showTab('groupes');requestAnimationFrame(()=>{const el=$('#g-'+id);if(!el)return;el.scrollIntoView({block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)})}
+let TQ=[],tqi=0,tscore=0,tans=false;
+function buildTQ(){
+ const mode=$('#tqMode').value,G=T.groupes;
+ if(mode==='groupe')TQ=shuffle(P.filter(p=>p.gt&&p.photos?.length)).slice(0,15).map(p=>{const g=GT[p.gt];const w=shuffle(G.filter(x=>x.id!==g.id)).slice(0,3);return{mode,p,q:'Dans quel groupe de taille ?',opts:shuffle([g,...w]).map(x=>x.nom),good:g.nom,g}});
+ if(mode==='ram')TQ=shuffle(P.filter(p=>p.ram&&p.photos?.length)).slice(0,15).map(p=>({mode,p,q:'Quel mode de ramification ?',opts:['Acrotone','Basitone','Mésotone'],good:p.ram,g:GT[p.gt],r:T.notions.find(n=>n.titre.includes('ramification')).items.find(i=>i.t.startsWith(p.ram))}));
+ if(mode==='quand')TQ=shuffle(G).slice(0,15).map(g=>{const w=shuffle(G.filter(x=>x.quand!==g.quand)).slice(0,3);return{mode,q:g.nom,opts:shuffle([g,...w]).map(x=>x.quand),good:g.quand,g}});
+ if(mode==='def'){const all=T.notions.filter(n=>['Les 2 gestes de base','Les tailles des arbustes','Les modes de conduite','Les interventions sur les arbres'].includes(n.titre)).flatMap(n=>n.items);TQ=shuffle(all).slice(0,15).map(i=>{const w=shuffle(all.filter(x=>x!==i)).slice(0,3);return{mode,q:i.d,opts:shuffle([i,...w]).map(x=>x.t),good:i.t}})}
+ tqi=0;tscore=0;drawTQ();
+}
+function drawTQ(focus){
+ const el=$('#tqz');
+ if(tqi>=TQ.length){el.innerHTML=endHTML(tscore,TQ.length,null,'tagain');$('#tagain').focus();return}
+ const x=TQ[tqi];tans=false;
+ const top=x.p?`<img src="${esc(img(x.p))}" width="960" height="720" alt="${esc(x.p.nom)}">`:'';
+ const ask=x.mode==='groupe'||x.mode==='ram'?`<h3 style="margin-top:8px">${esc(x.p.nom)}</h3><div class="lat" style="font-size:16px">${esc(x.p.latin)}</div><p class="qtext"><b>${esc(x.q)}</b></p>`:x.mode==='quand'?`<p class="qtext">Quand tailler : <b>${esc(x.q)}</b> ?</p>`:`<p class="qtext">Quel mot correspond ? <b>${esc(x.q)}</b></p>`;
+ el.innerHTML=`${top}<div class="in">${head(tqi,TQ.length,tscore)}${ask}${choicesHTML(x.opts)}<div id="tfb"></div></div>`;
+ if(focus)el.querySelector('[data-o]')?.focus({preventScroll:true});
+}
+function tpick(b){
+ tans=true;const x=TQ[tqi],ok=b.dataset.o===x.good;if(ok)tscore++;mark(ok,true);
+ $('#tqz').querySelectorAll('[data-o]').forEach(o=>{o.disabled=true;if(o.dataset.o===x.good)o.classList.add('good');else if(o===b)o.classList.add('bad')});
+ const g=x.g;const rr=x.r?`<div class="keep"><b>${esc(x.r.t)}</b><br>${esc(x.r.d)}</div>`:'';
+ $('#tfb').innerHTML=`<div class="fbk ${ok?'ok':'ko'}">${icon(ok?'check':'x')}${ok?'Bonne réponse':'Raté : '+esc(x.good)}</div>${rr}${g&&!rr?`<div class="keep"><b>${esc(g.nom)}</b><br>${x.p?`${esc(x.p.nom)} : ${esc(x.p.tailler||'')}<br>`:''}<b>Quand</b> : ${esc(g.quand)}<br><b>Comment</b> : ${esc(g.comment)}</div><a href="#taille" data-gt="${g.id}">Voir le groupe</a>`:''}<div class="row"><button class="btn p lg" id="tnext">Suivante ${icon('arrow')}</button></div>`;
+ $('#tnext').focus({preventScroll:true});$('#tnext').scrollIntoView({block:'nearest'});
+}
+$('#tqz').addEventListener('click',e=>{
+ const t=e.target.closest('button,a');if(!t)return;if(t.id==='tagain')return buildTQ();if(t.id==='tnext'){tqi++;return drawTQ(true)}
+ if(t.dataset.gt){e.preventDefault();return goGroup(t.dataset.gt)}
+ if(t.dataset.o!=null&&!tans)tpick(t);
+});
+$('#tqStart').addEventListener('click',buildTQ);$('#tqMode').addEventListener('change',buildTQ);
+document.addEventListener('keydown',e=>{if(location.hash!=='#taille'||tTab!=='tquiz'||dlg.open||menu.open||e.target.matches('input,select,textarea'))return;if(!tans&&/^[1-4]$/.test(e.key)){const b=$('#tqz').querySelectorAll('[data-o]')[e.key-1];if(b){e.preventDefault();tpick(b)}}else if(tans&&e.key==='Enter'&&e.target.id!=='tnext'){e.preventDefault();tqi++;drawTQ(true)}});
+
+/* ---------- accueil ---------- */
+function drawHome(){
+ const seen=P.filter(p=>LB[p.id]),m=seen.filter(p=>boxOf(p)>=4).length,c=seen.length-m,u=P.length-seen.length;
+ const st=streak(),acc=ST.qn?Math.round(ST.qok/ST.qn*100):null;
+ $('#stats').innerHTML=[
+  ['target',m,'plantes maîtrisées'],['cards',seen.length,'plantes déjà révisées'],['flame',st,st>1?'jours de suite':'jour de suite'],['trophy',acc==null?'–':acc+' %',acc==null?'de bonnes réponses (aucun quiz encore)':`de bonnes réponses (${ST.qn} question${ST.qn>1?'s':''})`]
+ ].map(([i,v,l])=>`<div class="stat card0">${icon(i)}<b>${v}</b><span>${l}</span></div>`).join('');
+ const seg=[['var(--primary)',m,'maîtrisées (boîte 4 ou 5)'],['var(--accent)',c,'en cours'],['var(--line)',u,'pas encore vues']];
+ $('#pbar').innerHTML=seg.map(([col,n])=>n?`<i style="width:${n/P.length*100}%;background:${col}"></i>`:'').join('');
+ $('#pbar').setAttribute('aria-label',`${m} maîtrisées, ${c} en cours, ${u} pas encore vues sur ${P.length}`);
+ $('#legend').innerHTML=seg.map(([col,n,l])=>`<span style="--c:${col}">${n} ${l}</span>`).join('');
+ $('#pct').textContent=Math.round(m/P.length*100)+' % maîtrisé';
+}
+function drawHomeStatic(){
+ const pick=[0,16,52,99,158,176].map(i=>P[i]).filter(Boolean);
+ $('#mosaic').innerHTML=pick.map(p=>`<img src="${esc(thumb(p))}" width="360" height="270" alt="">`).join('');
+ const day=Math.floor(Date.now()/864e5),pp=P.filter(p=>p.type!=='Adventice'&&p.type!=='À éliminer'),p=pp[(day*7919)%pp.length];
+ $('#potd').innerHTML=`<img src="${esc(img(p))}" width="960" height="720" loading="lazy" alt="${esc(p.nom)}"><div class="in"><h3>${esc(p.nom)}</h3><div class="lat">${esc(p.latin)}</div><div class="pills"><span class="pill">${esc(p.type)}</span><span class="pill">${esc(p.feuil)}</span>${p.famille?`<span class="pill">${esc(p.famille)}</span>`:''}</div>${p.retenir?`<p>${esc(p.retenir)}</p>`:''}<button class="btn p" data-f="${p.id}">Voir la fiche ${icon('arrow')}</button></div>`;
+ $('#cats').innerHTML=TYPES.map(t=>{const L=P.filter(p=>p.type===t);const r=L.find(p=>p.photos?.length)||L[0];return `<button class="cat" data-type="${esc(t)}"><img loading="lazy" src="${esc(thumb(r))}" width="360" height="270" alt=""><span>${cap(PL[t])}<small>${L.length} plante${L.length>1?'s':''}</small></span></button>`}).join('');
+}
+$('#potd').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b)openFiche(+b.dataset.f,[BYID[b.dataset.f]])});
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-type]');if(!b)return;for(const k in sel)delete sel[k];sel.type=[b.dataset.type];$('#q').value='';drawFilters();drawGrid();location.hash='plantes'});
+/* installation */
+let deferred=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#install').hidden=false;$('#installBtn').hidden=false});
+$('#installBtn').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('#install').hidden=true});
+if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!navigator.standalone){$('#install').hidden=false;$('#installTxt').textContent="Sur iPhone : touche Partager, puis « Sur l'écran d'accueil » pour l'ouvrir comme une appli."}
+
+/* ---------- routing ---------- */
+const VIEWS=['accueil','plantes','reviser','quiz','taille','bases','sources'];
+const ALIAS={fiches:'plantes',cartes:'reviser',corrections:'sources','':'accueil'};
+let lastV=null;
+function route(){
+ let h=decodeURIComponent(location.hash.slice(1));
+ const m=h.match(/^p\/(\d+)$/);
+ if(m&&BYID[m[1]]){if(!lastV)show('plantes');openFiche(+m[1],shown.length?shown:P);return}
+ h=ALIAS[h]??h;show(VIEWS.includes(h)?h:'accueil');
+}
+function show(v){
+ const changed=v!==lastV;lastV=v;
+ if(dlg.open)dlg.close();if(menu.open)menu.close();
+ document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+ document.querySelectorAll('#tnav a,#bnav a').forEach(a=>{if(a.hash==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ const t=document.querySelector(`#v-${v} h1`)?.textContent;document.title=(v==='accueil'?'':t+' · ')+'Apprendre les plantes';
+ if(v==='accueil')drawHome();
+ if(v==='reviser'&&!fcCard)fcNew();
+ if(v==='quiz'&&!Q.length)buildQuiz();
+ if(changed){scrollTo(0,0);$('#main').focus({preventScroll:true})}
+}
+addEventListener('hashchange',route);
+
+/* ---------- init ---------- */
+function init(data){
+ P=data.plants;FIX=data.fixes;T=data.taille;for(const g of T.groupes)GT[g.id]=g;for(const p of P)BYID[p.id]=p;
+ if(P.some(p=>p.photos?.some(ph=>ph.pk!=null)))setTimeout(loadAllPacks,1500);
+ const opts=`<option value="all">Toutes (${P.length})</option>`+TYPES.map(t=>`<option value="${t}">${cap(PL[t])} (${P.filter(p=>p.type===t).length})</option>`).join('');
+ $('#fcType').innerHTML=opts;$('#qType').innerHTML=opts;$('#fcType').value=store.get('pl-fctype','all');if(!$('#fcType').value)$('#fcType').value='all';
+ document.querySelectorAll('.nadd').forEach(e=>e.textContent=P.filter(p=>p.ajout).length);
+ document.querySelectorAll('.nall').forEach(e=>e.textContent=P.length);
+ $('#added').innerHTML=P.filter(p=>p.ajout).map(p=>`<div><b>${esc(p.nom)}</b> · <i>${esc(p.latin)}</i> · ${esc(p.type)}</div>`).join('');
+ $('#fixes tbody').innerHTML=FIX.map(f=>`<tr><td>${esc(f.nom)}</td><td>${esc(f.champ)}</td><td>${esc(f.avant??'(vide)')}</td><td>${esc(f.apres??'(vide)')}</td><td>${esc(f.pourquoi)}</td></tr>`).join('');
+ $('#credits').innerHTML=P.map(p=>`<p><b>${esc(p.nom)}</b> : ${(p.photos||[]).map(ph=>esc(ph.c)).join(' ; ')}</p>`).join('');
+ drawFilters();drawGrid();drawTaille();showTab('groupes');drawHomeStatic();route();
+}
+addEventListener('claude:export',e=>e.detail.setRows('#grid',shown.map(p=>({'Nom':p.nom,'Nom latin':p.latin,'Famille':p.famille||'','Type':p.type,'Feuillage':p.feuil,'Floraison':p.flor,'Exposition':p.expo.join(', '),'Taille':p.dim,'Rusticité':p.rust,'Sol':p.sol,'Taille (quand)':p.tailler,'Groupe de taille':GT[p.gt]?.nom||'','À retenir':p.retenir||''}))));
+(window.__DATA?Promise.resolve(window.__DATA):fetch('plants.json').then(r=>{if(!r.ok)throw 0;return r.json()})).then(init).catch(()=>{$('#main').innerHTML='<div class="empty"><p><b>Impossible de charger les plantes.</b></p><p>Vérifie ta connexion puis recharge la page.</p><button class="btn p" onclick="location.reload()">Recharger</button></div>'});
+if('serviceWorker' in navigator&&location.protocol==='https:'&&self===top&&!/claude/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
