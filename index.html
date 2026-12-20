@@ -1043,8 +1043,8 @@ function openFiche(id,list){opener=document.activeElement;ctx=list&&list.length?
 function showFiche(){const p=ctx[cur];const pk=p.photos?.find(ph=>ph.pk!=null&&!ph.u);if(pk)loadPack(pk.pk).then(()=>{if(dlg.open&&ctx[cur]===p)showFiche()});const foc=document.activeElement?.dataset?.go;dlg.innerHTML=ficheHTML(p);dlg.setAttribute('aria-label','Fiche : '+p.nom);dlg.scrollTop=0;if(foc)dlg.querySelector(`[data-go="${foc}"]`)?.focus();const g=$('#gal');g?.addEventListener('scroll',()=>{const i=Math.round(g.scrollLeft/g.clientWidth);dlg.querySelectorAll('[data-ph]').forEach(d=>d.setAttribute('aria-current',+d.dataset.ph===i))},{passive:true})}
 function go(d){cur=(cur+d+ctx.length)%ctx.length;showFiche()}
 async function share(p){const url=location.href.split('#')[0]+'#p/'+p.id;try{if(navigator.share){await navigator.share({title:p.nom+' · Apprendre les plantes',url});return}await navigator.clipboard.writeText(url);toast('Lien copié')}catch(e){if(e?.name!=='AbortError')toast(url)}}
-dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))return dlg.close();if(e.target.closest('[data-share]'))return share(ctx[cur]);const gl=e.target.closest('[data-gt]');if(gl){e.preventDefault();backTo={id:ctx[cur].id,list:ctx};dlg.close();return goGroup(gl.dataset.gt)}const g=e.target.closest('[data-go]');if(g)return go(+g.dataset.go);const d=e.target.closest('[data-ph]');if(d){const gal=$('#gal');gal.scrollTo({left:gal.clientWidth*+d.dataset.ph,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
-dlg.addEventListener('close',()=>{if(location.hash.startsWith('#p/'))history.replaceState(null,'','#plantes');opener?.focus?.({preventScroll:true})});
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))return dlg.close();if(e.target.closest('[data-share]'))return share(ctx[cur]);const gl=e.target.closest('[data-gt]');if(gl){e.preventDefault();backTo={id:ctx[cur].id,list:ctx,view:lastV,y:scrollY,ds:dlg.scrollTop};dlg.close();return goGroup(gl.dataset.gt)}const g=e.target.closest('[data-go]');if(g)return go(+g.dataset.go);const d=e.target.closest('[data-ph]');if(d){const gal=$('#gal');gal.scrollTo({left:gal.clientWidth*+d.dataset.ph,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
+dlg.addEventListener('close',()=>{if(location.hash.startsWith('#p/'))history.replaceState(null,'','#'+(lastV||'plantes'));opener?.focus?.({preventScroll:true})});
 document.addEventListener('keydown',e=>{if(!dlg.open||ctx.length<2)return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
 
 /* ---------- flashcards (Leitner) ---------- */
@@ -1165,7 +1165,8 @@ $('#tgs').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!
 $('#tgo').addEventListener('change',e=>{if(e.target.value)goGroup(e.target.value);e.target.value=''});
 let tqT;$('#tq').addEventListener('input',e=>{clearTimeout(tqT);tqT=setTimeout(()=>{const q=fold(e.target.value.trim());let first=null;document.querySelectorAll('#tgs [data-n]').forEach(b=>{const hit=q.length>1&&q.split(/\s+/).every(w=>b.dataset.n.includes(w));b.classList.toggle('hit',hit);if(hit&&!first)first=b});if(first)first.closest('.tg').scrollIntoView({block:'start'})},200)});
 let pendingG=null,backTo=null;
-function backBtn(){let b=$('#backf');if(!backTo||lastV!=='taille'){b?.remove();return}if(!b){b=document.createElement('button');b.id='backf';b.className='backf';b.addEventListener('click',()=>{const t=backTo;if(!t)return;openFiche(t.id,t.list)});document.body.append(b)}b.innerHTML=`${icon('left')}<span>Retour à la fiche : <b>${esc(BYID[backTo.id].nom)}</b></span>`}
+function restoreFiche(t){requestAnimationFrame(()=>{scrollTo({top:t.y,behavior:'instant'});openFiche(t.id,t.list);requestAnimationFrame(()=>{dlg.scrollTop=t.ds})})}
+function backBtn(){let b=$('#backf');if(!backTo||lastV!=='taille'){b?.remove();return}if(!b){b=document.createElement('button');b.id='backf';b.className='backf';b.addEventListener('click',()=>{const t=backTo;if(!t)return;if(t.view==='taille'||location.hash!=='#taille'){backTo=null;backBtn();restoreFiche(t)}else history.back()});document.body.append(b)}b.innerHTML=`${icon('left')}<span>Retour à la fiche : <b>${esc(BYID[backTo.id].nom)}</b></span>`}
 function jumpGroup(id){showTab('groupes');backBtn();requestAnimationFrame(()=>{const el=$('#g-'+id);if(!el)return;el.scrollIntoView({block:'start',behavior:'instant'});el.classList.add('flash');el.setAttribute('tabindex','-1');el.focus({preventScroll:true});setTimeout(()=>el.classList.remove('flash'),2000)})}
 function goGroup(id){if(location.hash!=='#taille'){pendingG=id;location.hash='taille';return}jumpGroup(id)}
 let TQ=[],tqi=0,tscore=0,tans=false;
@@ -1240,7 +1241,7 @@ function route(){
  h=ALIAS[h]??h;show(VIEWS.includes(h)?h:'accueil');
 }
 function show(v){
- const changed=v!==lastV;lastV=v;
+ const changed=v!==lastV,ret=(lastV==='taille'&&backTo&&v===backTo.view)?backTo:null;lastV=v;
  if(dlg.open)dlg.close();if(menu.open)menu.close();
  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
  document.querySelectorAll('#tnav a,#bnav a').forEach(a=>{if(a.hash==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -1251,6 +1252,7 @@ function show(v){
  if(v!=='taille'){backTo=null;backBtn()}
  if(v==='taille'&&pendingG){const g=pendingG;pendingG=null;jumpGroup(g)}
  else if(changed){scrollTo({top:0,behavior:'instant'});$('#main').focus({preventScroll:true})}
+ if(ret)restoreFiche(ret);
 }
 addEventListener('hashchange',route);
 
