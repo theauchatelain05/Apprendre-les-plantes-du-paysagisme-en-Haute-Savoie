@@ -155,7 +155,7 @@ main{padding:20px 0 calc(var(--nav-h) + 40px + env(safe-area-inset-bottom))}
 .pc i{display:block;color:var(--mute);font-size:14px;margin-top:2px;line-height:1.3}
 .pc small{display:block;margin-top:6px;font-size:13px;color:var(--mute);font-weight:600}
 .flag{display:inline-block;font-size:12.5px;font-weight:800;border-radius:6px;padding:1px 7px;margin:4px 4px 0 0}
-.f-add{background:var(--info-bg);color:var(--info-ink)}
+.f-sens{background:var(--warn-bg);color:var(--warn-ink)}
 .f-ind{background:var(--ok-bg);color:var(--ok)}
 .f-tox{background:var(--bad-bg);color:var(--bad)}
 .f-inv{background:var(--warn-bg);color:var(--warn-ink)}
@@ -190,8 +190,9 @@ dialog::backdrop{background:rgb(5 15 10/.72)}
 .facts dt{color:var(--mute);font-weight:800;font-size:13.5px;padding-top:2px}
 .facts dd{margin:0}
 .keep{background:var(--warn-bg);border-left:4px solid var(--accent);padding:10px 14px;border-radius:8px;margin:12px 0}
+.backf{position:fixed;z-index:40;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 12px);display:flex;align-items:center;gap:8px;max-width:calc(100vw - 24px);min-height:48px;padding:10px 18px 10px 12px;border:0;border-radius:999px;background:var(--primary);color:var(--on-primary,#fff);font:inherit;font-size:15px;box-shadow:0 6px 20px rgb(0 0 0/.25);cursor:pointer}.backf span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.backf .ic{flex:none}@media(min-width:960px){.backf{bottom:24px}}
 .alert{border-radius:8px;padding:9px 12px;margin:8px 0;font-size:15px}
-.a-tox{background:var(--bad-bg)}.a-inv{background:var(--warn-bg)}.a-ind{background:var(--ok-bg)}.a-add{background:var(--info-bg)}
+.a-sens{background:var(--warn-bg);border-left:4px solid var(--warn-ink)}.a-sens .src{margin-top:4px;font-size:13px}.a-tox{background:var(--bad-bg)}.a-inv{background:var(--warn-bg)}.a-ind{background:var(--ok-bg)}.a-add{background:var(--info-bg)}
 /* learning panels */
 .panel{display:grid;gap:16px;align-items:start}
 @media(min-width:900px){.panel{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
@@ -459,7 +460,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
     <a class="mode card0" href="#quiz"><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-quiz"/></svg></span><span><b>Quiz</b><span>Photo vers nom commun ou latin, nom latin écrit comme à l'examen.</span></span></a>
     <a class="mode card0" href="#taille"><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-cut"/></svg></span><span><b>Apprendre la taille</b><span>27 groupes de taille avec calendrier et schémas, vocabulaire et quiz.</span></span></a>
     <a class="mode card0" href="#bases"><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span><b>Les bases</b><span>Feuillage, exposition, rusticité en Haute-Savoie, adventices, nom latin.</span></span></a>
-    <a class="mode card0" href="#sources"><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></span><span><b>Corrections et sources</b><span>Ce qui a été corrigé, plantes ajoutées, crédits photo.</span></span></a>
+    <a class="mode card0" href="#sources"><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></span><span><b>Corrections et sources</b><span>Ce qui a été corrigé, sources, crédits photo.</span></span></a>
    </div>
   </div>
 
@@ -607,7 +608,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
     <dt>subsp., var., f.</dt><dd>Sous-espèce, variété botanique, forme : rangs sous l'espèce.</dd></dl></section>
    <section class="card0"><h2>Les repères des fiches</h2><dl>
     <dt>Famille</dt><dd>Indiquée pour chaque plante. Elle aide à mémoriser par groupes (Rosacées, Caprifoliacées…) et se demande souvent à l'oral.</dd>
-    <dt><span class="flag f-add">Ajoutée</span></dt><dd>Plante qui n'était pas dans la liste de départ : ajoutée parce qu'elle est courante en Haute-Savoie (haies champêtres, montagne, alignements), en fleurissement, en pot, au bord de l'eau, ou parce qu'il faut la reconnaître pour la gérer (adventices, plantes à éliminer).</dd>
+    <dt><span class="flag f-sens">Taille délicate</span></dt><dd>Plante qui supporte mal la taille, n'en a pas besoin, ne repart pas du vieux bois ou pleure de la sève : la fiche dit quoi faire, avec ses sources.</dd>
     <dt><span class="flag f-ind">Indigène</span></dt><dd>Espèce de la flore locale : utile pour les haies champêtres, les projets publics et la biodiversité.</dd>
     <dt><span class="flag f-tox">Toxique</span></dt><dd>Partie toxique ou irritante : à éviter près des crèches, des écoles et des enclos. Gants pour les latex.</dd>
     <dt><span class="flag f-inv">Envahissant</span></dt><dd>Se ressème ou s'échappe des jardins ; certaines sont listées comme espèces exotiques envahissantes en Auvergne-Rhône-Alpes.</dd></dl></section>
@@ -616,7 +617,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 
  <!-- SOURCES -->
  <section class="view" id="v-sources" aria-labelledby="h-so">
-  <div class="vh"><div><h1 id="h-so">Corrections et sources</h1><p>Ce qui a été corrigé dans la liste de départ, les plantes ajoutées et l'origine des photos.</p></div></div>
+  <div class="vh"><div><h1 id="h-so">Corrections et sources</h1><p>Ce qui a été corrigé dans la liste de départ, les sources et l'origine des photos.</p></div></div>
   <div class="card0" style="padding:16px 18px">
    <h2 style="font-size:22px;margin-bottom:6px">Corrections apportées</h2>
    <p class="muted">Chaque ligne indique l'ancienne valeur, la nouvelle et la raison.</p>
@@ -630,11 +631,6 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
     <li><b>Érables (du Japon, à écorce de papier)</b> : RHS = en plein repos (novembre à janvier) ; Aujardin = jamais d'octobre à décembre (champignons, gel), plutôt en été ; Rustica = bois mort au printemps.</li>
     <li><b>Callune</b> : Promesse de Fleurs = en automne après la floraison ; RHS = au début du printemps (mars), pratique en climat froid.</li>
    </ul>
-  </div>
-  <div class="card0" style="padding:16px 18px;margin-top:14px">
-   <h2 style="font-size:22px;margin-bottom:6px">Plantes ajoutées (<span class="nadd">124</span>)</h2>
-   <p class="muted">Pas dans la liste de départ. Filtre « Ajoutée » dans les fiches pour les voir seules.</p>
-   <div class="credits" id="added"></div>
   </div>
   <div class="card0" style="padding:16px 18px;margin-top:14px">
    <h2 style="font-size:22px;margin-bottom:6px">Crédits photo</h2>
@@ -984,11 +980,13 @@ const FILTERS=[
  ['Taille adulte','taille',['Petite','Moyenne','Grande','Très grande']],
  ['Usage','tags',['Haie','Couvre-sol','Mellifère','Parfumé',"Couleur d'automne",'Fruits décoratifs','Pot, jardinière','Talus, rocaille',"Écorce ou rameaux d'hiver"]],
  ['Ramification (arbustes)','ram',['Acrotone','Basitone','Mésotone']],
- ['Repères','flags',['Ajoutée','Indigène','Toxique','Envahissant']]
+ ['Repères','flags',['Taille délicate','Indigène','Toxique','Envahissant']]
 ];
 const sel=store.get('pl-filters',{});
-function flagsOf(p){const f=[];if(p.ajout)f.push('Ajoutée');if(p.indigene!=null)f.push('Indigène');if(p.toxique)f.push('Toxique');if(p.envahissant)f.push('Envahissant');return f}
-const FC={'Ajoutée':'f-add','Indigène':'f-ind','Toxique':'f-tox','Envahissant':'f-inv'};
+const SENSN={mal:'Supporte mal la taille',peu:'Taille inutile',vieux:'Pas dans le vieux bois',pleurs:'Pleurs de sève'};
+const sensHTML=p=>p.sens?`<div class="alert a-sens"><b>${SENSN[p.sens.n]}</b> : ${esc(p.sens.t)}<div class="src">Sources : ${p.sens.s.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' · ')}</div></div>`:'';
+function flagsOf(p){const f=[];if(p.sens)f.push('Taille délicate');if(p.indigene!=null)f.push('Indigène');if(p.toxique)f.push('Toxique');if(p.envahissant)f.push('Envahissant');return f}
+const FC={'Taille délicate':'f-sens','Indigène':'f-ind','Toxique':'f-tox','Envahissant':'f-inv'};
 function drawFilters(){
  $('#fg').innerHTML=FILTERS.map(([lab,key,vals])=>`<div role="group" aria-label="${esc(lab)}"><h3>${lab}</h3><div class="chips">${vals.map(v=>{const on=(sel[key]||[]).includes(v);return `<button class="chip" data-k="${key}" data-v="${esc(v)}" aria-pressed="${on}">${on?icon('check','ic s'):''}${esc(v)}</button>`}).join('')}</div></div>`).join('');
  const n=Object.values(sel).reduce((a,v)=>a+(v?.length||0),0);$('#nf').hidden=!n;$('#nf').textContent=n;
@@ -1034,8 +1032,8 @@ function ficheHTML(p){
  <div class="fb"><h2 id="fh">${esc(p.nom)}</h2><div class="lat">${esc(p.latin)}</div>
  <div class="pills"><span class="pill">${esc(p.type)}${p.sous?' · '+esc(p.sous):''}</span><span class="pill">${esc(p.feuil)}</span><span class="pill">${esc(p.taille)}</span>${p.famille?`<span class="pill">${esc(p.famille)}</span>`:''}</div>
  ${p.retenir?`<div class="keep"><b>À retenir</b><br>${esc(p.retenir)}</div>`:''}
- <dl class="facts">${f('Floraison',p.flor)}${f('Fleurs',p.fleur)}${f('Exposition',p.expo.join(', '))}${f('Taille adulte',p.dim)}${f('Rusticité',p.rust)}${f('Sol',p.sol)}${f(p.type==='À éliminer'?"Comment l'éliminer":p.type==='Adventice'?'Comment la gérer':'Quand tailler',p.tailler)}${p.ram?`<dt>Ramification</dt><dd>${esc(p.ram)}</dd>`:''}${p.gt&&GT[p.gt]?`<dt>Groupe de taille</dt><dd><a href="#taille" data-gt="${p.gt}">${esc(GT[p.gt].nom)}</a>${p.clem?` · clématite du groupe ${p.clem}`:''}${SK.cal(p.gt)}</dd>`:''}${f('Récolte',p.recolte)}${f('Usages',p.tags.join(', '))}</dl>${p.gt&&SK.MAP[p.gt]?`<details class="skd"><summary>Voir le schéma de taille</summary>${SK.legend()}${SK.group(p.gt)}</details>`:''}
- ${p.ajout?`<div class="alert a-add"><b>Ajoutée</b> : pas dans la liste de départ.</div>`:''}
+ ${sensHTML(p)}
+ <dl class="facts">${f('Floraison',p.flor)}${f('Fleurs',p.fleur)}${f('Exposition',p.expo.join(', '))}${f('Taille adulte',p.dim)}${f('Rusticité',p.rust)}${f('Sol',p.sol)}${f(p.type==='À éliminer'?"Comment l'éliminer":p.type==='Adventice'?'Comment la gérer':'Quand tailler',p.tailler)}${p.ram?`<dt>Ramification</dt><dd>${esc(p.ram)}</dd>`:''}${p.gt&&GT[p.gt]?`<dt>Groupe de taille</dt><dd><a href="#taille" data-gt="${p.gt}">${esc(GT[p.gt].nom)}</a>${p.clem?` · clématite du groupe ${p.clem}`:''}${SK.cal(p.gt)}${p.sens?`<p class="caln"><b>Pour cette plante</b>, l'encadré « ${SENSN[p.sens.n]} » en haut de la fiche prime sur ce calendrier de groupe.</p>`:''}</dd>`:''}${f('Récolte',p.recolte)}${f('Usages',p.tags.join(', '))}</dl>${p.gt&&SK.MAP[p.gt]?`<details class="skd"><summary>Voir le schéma de taille</summary>${SK.legend()}${SK.group(p.gt)}</details>`:''}
  ${p.indigene!=null?`<div class="alert a-ind"><b>Indigène</b> en Haute-Savoie${p.indigene?' : '+esc(p.indigene):''}.</div>`:''}
  ${p.toxique?`<div class="alert a-tox"><b>Toxique</b> : ${esc(p.toxique)}.</div>`:''}
  ${p.envahissant?`<div class="alert a-inv"><b>Attention</b> : ${esc(p.envahissant)}</div>`:''}
@@ -1045,7 +1043,7 @@ function openFiche(id,list){opener=document.activeElement;ctx=list&&list.length?
 function showFiche(){const p=ctx[cur];const pk=p.photos?.find(ph=>ph.pk!=null&&!ph.u);if(pk)loadPack(pk.pk).then(()=>{if(dlg.open&&ctx[cur]===p)showFiche()});const foc=document.activeElement?.dataset?.go;dlg.innerHTML=ficheHTML(p);dlg.setAttribute('aria-label','Fiche : '+p.nom);dlg.scrollTop=0;if(foc)dlg.querySelector(`[data-go="${foc}"]`)?.focus();const g=$('#gal');g?.addEventListener('scroll',()=>{const i=Math.round(g.scrollLeft/g.clientWidth);dlg.querySelectorAll('[data-ph]').forEach(d=>d.setAttribute('aria-current',+d.dataset.ph===i))},{passive:true})}
 function go(d){cur=(cur+d+ctx.length)%ctx.length;showFiche()}
 async function share(p){const url=location.href.split('#')[0]+'#p/'+p.id;try{if(navigator.share){await navigator.share({title:p.nom+' · Apprendre les plantes',url});return}await navigator.clipboard.writeText(url);toast('Lien copié')}catch(e){if(e?.name!=='AbortError')toast(url)}}
-dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))return dlg.close();if(e.target.closest('[data-share]'))return share(ctx[cur]);const gl=e.target.closest('[data-gt]');if(gl){e.preventDefault();dlg.close();return goGroup(gl.dataset.gt)}const g=e.target.closest('[data-go]');if(g)return go(+g.dataset.go);const d=e.target.closest('[data-ph]');if(d){const gal=$('#gal');gal.scrollTo({left:gal.clientWidth*+d.dataset.ph,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))return dlg.close();if(e.target.closest('[data-share]'))return share(ctx[cur]);const gl=e.target.closest('[data-gt]');if(gl){e.preventDefault();backTo={id:ctx[cur].id,list:ctx};dlg.close();return goGroup(gl.dataset.gt)}const g=e.target.closest('[data-go]');if(g)return go(+g.dataset.go);const d=e.target.closest('[data-ph]');if(d){const gal=$('#gal');gal.scrollTo({left:gal.clientWidth*+d.dataset.ph,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
 dlg.addEventListener('close',()=>{if(location.hash.startsWith('#p/'))history.replaceState(null,'','#plantes');opener?.focus?.({preventScroll:true})});
 document.addEventListener('keydown',e=>{if(!dlg.open||ctx.length<2)return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
 
@@ -1166,8 +1164,9 @@ function drawTaille(){
 $('#tgs').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const g=b.closest('.tg').id.slice(2);openFiche(+b.dataset.f,P.filter(p=>p.gt===g).sort((a,c)=>a.nom.localeCompare(c.nom,'fr')))});
 $('#tgo').addEventListener('change',e=>{if(e.target.value)goGroup(e.target.value);e.target.value=''});
 let tqT;$('#tq').addEventListener('input',e=>{clearTimeout(tqT);tqT=setTimeout(()=>{const q=fold(e.target.value.trim());let first=null;document.querySelectorAll('#tgs [data-n]').forEach(b=>{const hit=q.length>1&&q.split(/\s+/).every(w=>b.dataset.n.includes(w));b.classList.toggle('hit',hit);if(hit&&!first)first=b});if(first)first.closest('.tg').scrollIntoView({block:'start'})},200)});
-let pendingG=null;
-function jumpGroup(id){showTab('groupes');requestAnimationFrame(()=>{const el=$('#g-'+id);if(!el)return;el.scrollIntoView({block:'start',behavior:'instant'});el.classList.add('flash');el.setAttribute('tabindex','-1');el.focus({preventScroll:true});setTimeout(()=>el.classList.remove('flash'),2000)})}
+let pendingG=null,backTo=null;
+function backBtn(){let b=$('#backf');if(!backTo||lastV!=='taille'){b?.remove();return}if(!b){b=document.createElement('button');b.id='backf';b.className='backf';b.addEventListener('click',()=>{const t=backTo;if(!t)return;openFiche(t.id,t.list)});document.body.append(b)}b.innerHTML=`${icon('left')}<span>Retour à la fiche : <b>${esc(BYID[backTo.id].nom)}</b></span>`}
+function jumpGroup(id){showTab('groupes');backBtn();requestAnimationFrame(()=>{const el=$('#g-'+id);if(!el)return;el.scrollIntoView({block:'start',behavior:'instant'});el.classList.add('flash');el.setAttribute('tabindex','-1');el.focus({preventScroll:true});setTimeout(()=>el.classList.remove('flash'),2000)})}
 function goGroup(id){if(location.hash!=='#taille'){pendingG=id;location.hash='taille';return}jumpGroup(id)}
 let TQ=[],tqi=0,tscore=0,tans=false;
 function buildTQ(){
@@ -1249,6 +1248,7 @@ function show(v){
  if(v==='accueil')drawHome();
  if(v==='reviser'&&!fcCard)fcNew();
  if(v==='quiz'&&!Q.length)buildQuiz();
+ if(v!=='taille'){backTo=null;backBtn()}
  if(v==='taille'&&pendingG){const g=pendingG;pendingG=null;jumpGroup(g)}
  else if(changed){scrollTo({top:0,behavior:'instant'});$('#main').focus({preventScroll:true})}
 }
@@ -1260,9 +1260,7 @@ function init(data){
  if(P.some(p=>p.photos?.some(ph=>ph.pk!=null)))setTimeout(loadAllPacks,1500);
  const opts=`<option value="all">Toutes (${P.length})</option>`+TYPES.map(t=>`<option value="${t}">${cap(PL[t])} (${P.filter(p=>p.type===t).length})</option>`).join('');
  $('#fcType').innerHTML=opts;$('#qType').innerHTML=opts;$('#fcType').value=store.get('pl-fctype','all');if(!$('#fcType').value)$('#fcType').value='all';
- document.querySelectorAll('.nadd').forEach(e=>e.textContent=P.filter(p=>p.ajout).length);
  document.querySelectorAll('.nall').forEach(e=>e.textContent=P.length);
- $('#added').innerHTML=P.filter(p=>p.ajout).map(p=>`<div><b>${esc(p.nom)}</b> · <i>${esc(p.latin)}</i> · ${esc(p.type)}</div>`).join('');
  $('#fixes tbody').innerHTML=FIX.map(f=>`<tr><td>${esc(f.nom)}</td><td>${esc(f.champ)}</td><td>${esc(f.avant??'(vide)')}</td><td>${esc(f.apres??'(vide)')}</td><td>${esc(f.pourquoi)}</td></tr>`).join('');
  $('#credits').innerHTML=P.map(p=>`<p><b>${esc(p.nom)}</b> : ${(p.photos||[]).map(ph=>esc(ph.c)).join(' ; ')}</p>`).join('');
  drawFilters();drawGrid();drawTaille();showTab('groupes');drawHomeStatic();route();
